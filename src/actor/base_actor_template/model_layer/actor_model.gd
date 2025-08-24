@@ -1,0 +1,77 @@
+extends Node3D
+class_name ActorModel
+
+@onready var controller: ActorController = $".."
+@onready var animation_player: AnimationPlayer = $SkeletonAnimationPlayer
+@onready var skeleton: GeneralSkeleton = $GeneralSkeleton
+
+@onready var combat_service :CombatService = $CombatService
+@onready var area_awareness :AreaAwareness = $AreaAwareness
+
+@export var stats: ActorModelStats
+
+var states_table: Dictionary[String, ActorState]
+
+var states_priority_table: Dictionary[String, int] = {
+		"IDLE": 0,
+		"WALK": 1,
+		"CROUCH_IDLE": 2,
+		"CROUCH_WALK": 3,
+		"SPRINT": 4,
+		"SLASH_1": 10,
+		"MIDAIR": 20
+	}
+
+var current_state: ActorState
+
+signal on_state_changed
+
+func _ready() -> void:
+	for node in Utils.get_all_children($States):
+		if(node is ActorState):
+			# validation
+			if states_table.get(node.name):
+				assert(false, "Oops, node with id=%s already registered." % [node.name])
+			states_table[node.name] = node
+			node.initialize_combos()
+	assert(states_table.size() > 0, "No states for the model " + str(get_path()))
+	assert(states_priority_table.size() > 0, "Please create a priority table in " + str(get_path()))
+	inject_dependencies()
+	pass
+
+func tick(input : InputData, delta : float):
+	combat_service.tick(input, delta)
+	var next_state_name :String = current_state.default_transition_logic(input)
+	if next_state_name != "" and current_state.name != next_state_name:
+		switch_to(next_state_name)
+	current_state.update(input, delta)
+	stats.tick(delta)
+
+func switch_to(next_state_name : String):
+	if current_state:
+		print("%s -> %s" % [current_state.name, next_state_name] )
+		current_state.exit()
+	current_state = states_table[next_state_name]
+	current_state.enter()
+	on_state_changed.emit()
+	animation_player.play(current_state.ANIMATION_NAME)
+
+func inject_dependencies():
+	for state: ActorState in states_table.values():
+		state.model = self
+		state.controller = self.controller
+
+func sort_by_priority(desired_states: Array[String]):
+	desired_states.sort_custom(_custom_priority_sort)
+
+func _custom_priority_sort(a: String, b: String) -> bool:
+	return states_priority_table.get(a, 0) > states_priority_table.get(b, 0)
+
+func get_priority(state_name: String):
+	return states_priority_table.get(state_name, -1)
+
+func late_state_register(state: ActorState):
+	if not states_table[state.name]:
+		states_table[state.name] = state
+		return true # registrado
+	return false # ja existia

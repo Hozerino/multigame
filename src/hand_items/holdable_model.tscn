@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cs2waexvevlu"]
+
+[ext_resource type="Script" uid="uid://be5d8s8x1e8xc" path="res://src/hand_items/holdable_model.gd" id="1_cxwbf"]
+
+[node name="HoldableModel" type="Node3D"]
+script = ExtResource("1_cxwbf")
+
+[node name="RightHandGrip" type="Node3D" parent="."]
+
+[node name="LeftHandGrip" type="Node3D" parent="."]

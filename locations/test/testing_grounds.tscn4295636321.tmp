@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://b3lonigujr75g"]
+
+[ext_resource type="PackedScene" uid="uid://bihcmmmy3u0xy" path="res://src/actor/base_actor_template/controller_layer/actor_controller.tscn" id="1_qsr3q"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bnptg"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_qsr3q"]
+sky_material = SubResource("ProceduralSkyMaterial_bnptg")
+
+[sub_resource type="Environment" id="Environment_fxojx"]
+background_mode = 2
+sky = SubResource("Sky_qsr3q")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="TestingGrounds" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fxojx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.865151, -0.25227, 0.433443, 0, 0.864275, 0.50302, -0.501511, 0.435188, -0.747729, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35779, 0, -3.70583)
+size = Vector3(73.6215, 1, 80.4697)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 0.693955, 0.720018, 0, -0.720018, 0.693955, -2.74959, 3.6547, 1.42746)
+size = Vector3(7.02142, 26.8042, 7.15039)
+
+[node name="ActorController" parent="." instance=ExtResource("1_qsr3q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05208, 0.500102, 11.3748)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.877583, -0.229849, 0.420735, 0, 0.877583, 0.479426, -0.479426, -0.420736, 0.770151, 16.9322, 19.2941, 30.9941)
+current = true
