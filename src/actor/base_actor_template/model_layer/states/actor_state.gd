@@ -41,7 +41,7 @@ func enter():
 		var current_item = model.combat_service.right_hand_socket.get_item()
 		if current_item.USES_IK:
 			model.combat_service.right_hand_socket.get_item().enable_ik()
-			model.skeleton.enable_hands_ik(current_item.right_hand_grip, null)
+			model.skeleton.enable_hands_ik(current_item.right_hand_grip, current_item.left_hand_grip)
 
 	elif has_item_equipped:
 		item_socket.get_item().disable_ik()
@@ -131,8 +131,7 @@ func update(input: InputData, delta: float):
 		controller.rotation = new_quat.get_euler()
 
 		model.skeleton.rotate_head(input.camera_rotation.x, input.camera_rotation.y)
-
-
+	
 	self._update(input, delta)
 
 ######## Combat ########

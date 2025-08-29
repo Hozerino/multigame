@@ -5,6 +5,7 @@ class_name CombatService
 @onready var model_stats: ActorModelStats = model.stats
 
 @onready var right_hand_socket: ItemSocket = %RightHandSocket
+@onready var left_hand_socket: ItemSocket = %LeftHandSocket
 
 func tick(input_data: InputData, delta: float) -> void:
 	var right_item: HoldableModel = right_hand_socket.get_item()

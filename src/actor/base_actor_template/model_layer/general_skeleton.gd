@@ -14,7 +14,7 @@ func enable_hands_ik(right_hand_target: Node3D, left_hand_target: Node3D):
 		right_hand_ik.start()
 	if left_hand_target:
 		left_hand_ik.target_node = left_hand_target.get_path()
-		right_hand_ik.start()
+		left_hand_ik.start()
 
 func disable_hands_ik():
 	right_hand_ik.stop()
