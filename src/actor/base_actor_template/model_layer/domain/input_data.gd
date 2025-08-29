@@ -1,4 +1,4 @@
-class_name InputData extends Node
+class_name InputData extends Resource
 
 var desired_states: Array[String]
 var combat_actions: Array[String]

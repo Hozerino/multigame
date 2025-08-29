@@ -4,6 +4,7 @@ class_name ActorModel
 @onready var controller: ActorController = $".."
 @onready var animation_player: AnimationPlayer = $SkeletonAnimationPlayer
 @onready var skeleton: GeneralSkeleton = $GeneralSkeleton
+@onready var hitbox: Hitbox = %Hitbox
 
 @onready var combat_service :CombatService = $CombatService
 @onready var area_awareness :AreaAwareness = $AreaAwareness
@@ -14,17 +15,27 @@ var states_table: Dictionary[String, ActorState]
 
 var states_priority_table: Dictionary[String, int] = {
 		"IDLE": 0,
+		"CROUCH_IDLE": 1,
+		
+		# walking
 		"WALK": 1,
-		"CROUCH_IDLE": 2,
-		"CROUCH_WALK": 3,
-		"SPRINT": 4,
+		"WALK_LEFT": 2,
+		"WALK_RIGHT": 2,
+		"WALK_BACK": 3,
+
+		"CROUCH_WALK": 4,
+
+		# sprint
+		"SPRINT": 8,
 		"SLASH_1": 10,
-		"MIDAIR": 20
+		"MIDAIR": 20,
+		"DEAD": 1000
 	}
 
 var current_state: ActorState
 
 signal on_state_changed
+signal on_hit(damage_data: DamageData)
 
 func _ready() -> void:
 	for node in Utils.get_all_children($States):
@@ -54,7 +65,8 @@ func switch_to(next_state_name : String):
 	current_state = states_table[next_state_name]
 	current_state.enter()
 	on_state_changed.emit()
-	animation_player.play(current_state.ANIMATION_NAME)
+	if not current_state.RAGDOLL_MODE:
+		animation_player.play(current_state.ANIMATION_NAME)
 
 func inject_dependencies():
 	for state: ActorState in states_table.values():

@@ -1,5 +1,15 @@
 class_name ActorModelStats extends Resource
 
+@export var MAX_HEALTH: float = 100.0
+@export var MAX_STAMINA: float = 100.0
+@export var BASE_WALKING_SPEED: float = 3.0
+
+@export var health_regen_rate: float = 1.0 # por segundo
+@export var stamina_regen_rate: float = 5.0 # por segundo
+
+var current_health: float = MAX_HEALTH
+var current_stamina: float = MAX_STAMINA
+
 func can_pay(state: ActorState) -> bool:
 	# aqui vc faz tipo:
 	# return self.current_stamina >= state.stamina_cost
@@ -17,3 +27,8 @@ func pay(state: ActorState) -> bool:
 # regen de vida, stamina, whateva
 func tick(delta: float):
 	pass
+
+func receive_damage(dmg: float):
+	current_health -= dmg
+	if current_health < 0:
+		current_health = 0

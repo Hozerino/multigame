@@ -1,0 +1,1830 @@
+[gd_scene load_steps=55 format=3 uid="uid://d212xgl14ruxp"]
+
+[ext_resource type="Script" uid="uid://d7ttk3g8lna2" path="res://src/actor/base_actor_template/model_layer/actor_model.gd" id="1_f60rm"]
+[ext_resource type="Script" uid="uid://os20griqwht0" path="res://src/actor/base_actor_template/model_layer/domain/actor_model_stats.gd" id="2_5knf8"]
+[ext_resource type="Animation" uid="uid://71voue05crmr" path="res://assets/HumanoidAnimations/TPose.res" id="3_h02k2"]
+[ext_resource type="Animation" uid="uid://bjbk32n7ai2oi" path="res://assets/HumanoidAnimations/awaiting_ripost.res" id="4_v3ngs"]
+[ext_resource type="Animation" uid="uid://dg7sofbvn8jln" path="res://assets/HumanoidAnimations/crouch_idle.res" id="5_twg77"]
+[ext_resource type="Animation" uid="uid://c70odbsin82a7" path="res://assets/HumanoidAnimations/crouch_walk.res" id="6_gojmw"]
+[ext_resource type="Animation" uid="uid://cvpiiqokxohra" path="res://assets/HumanoidAnimations/dance.res" id="7_0rpm3"]
+[ext_resource type="Animation" uid="uid://ddosojhrnxc3p" path="res://assets/HumanoidAnimations/death.res" id="8_v3nji"]
+[ext_resource type="Animation" uid="uid://bvsqnjfp0plnw" path="res://assets/HumanoidAnimations/idle_warrior.res" id="9_rlqto"]
+[ext_resource type="Animation" uid="uid://q6o7ddogrjmv" path="res://assets/HumanoidAnimations/jump_sprint.res" id="10_yg4cx"]
+[ext_resource type="Animation" uid="uid://bf1d4282m1ryw" path="res://assets/HumanoidAnimations/jump_run.res" id="11_5nrja"]
+[ext_resource type="Animation" uid="uid://cjry5u8re5msd" path="res://assets/HumanoidAnimations/landing_sprint.res" id="12_5q5p4"]
+[ext_resource type="Animation" uid="uid://dcklgh1qspg7t" path="res://assets/HumanoidAnimations/landing_run.res" id="13_igkmd"]
+[ext_resource type="Animation" uid="uid://cwa3cgtndwulf" path="res://assets/HumanoidAnimations/midair.res" id="14_44yxx"]
+[ext_resource type="Animation" uid="uid://eagoj1kpl7e5" path="res://assets/HumanoidAnimations/slide.res" id="15_brdd1"]
+[ext_resource type="Animation" uid="uid://b65jdfd4bbdaq" path="res://assets/HumanoidAnimations/sprint.res" id="16_yhqja"]
+[ext_resource type="Animation" uid="uid://cmcjn7n1ht11v" path="res://assets/HumanoidAnimations/stagger.res" id="17_x7y50"]
+[ext_resource type="Animation" uid="uid://j8tijxdd322i" path="res://assets/HumanoidAnimations/walk.res" id="18_jhpri"]
+[ext_resource type="Animation" uid="uid://b853to1xmnfwm" path="res://assets/HumanoidAnimations/walk_back.res" id="19_3b2d0"]
+[ext_resource type="Animation" uid="uid://ckhm8xdormmxv" path="res://assets/HumanoidAnimations/walk_left.res" id="20_biq2n"]
+[ext_resource type="Animation" uid="uid://cx6evfk4fm4mr" path="res://assets/HumanoidAnimations/walk_right.res" id="21_qx4nc"]
+[ext_resource type="Animation" uid="uid://cypuukfha4ebx" path="res://assets/HumanoidAnimations/combat/slash_1.res" id="22_ixu2j"]
+[ext_resource type="Animation" uid="uid://dfyhofnyqycsv" path="res://assets/HumanoidAnimations/combat/slash_2.res" id="23_aebum"]
+[ext_resource type="Animation" uid="uid://gvr7bs3gx155" path="res://assets/HumanoidAnimations/combat/slash_3.res" id="24_xt3n0"]
+[ext_resource type="Script" uid="uid://c5xo63bs4mqy7" path="res://src/actor/base_actor_template/model_layer/skeleton_animation_player.gd" id="25_eapmg"]
+[ext_resource type="Script" uid="uid://bc611rpi4qrt5" path="res://src/actor/base_actor_template/model_layer/states/idle.gd" id="26_p1xc8"]
+[ext_resource type="Script" uid="uid://4g2myibiqhmq" path="res://src/actor/base_actor_template/model_layer/states/move.gd" id="27_dqton"]
+[ext_resource type="Script" uid="uid://eyvuix0ngmtr" path="res://src/actor/base_actor_template/model_layer/states/midair.gd" id="28_s8aji"]
+[ext_resource type="Script" uid="uid://405p7k5dlnyy" path="res://src/actor/base_actor_template/model_layer/states/attack_state.gd" id="29_gkrac"]
+[ext_resource type="Script" uid="uid://chbdbesxcbikg" path="res://src/actor/base_actor_template/model_layer/states/dead.gd" id="30_r1ivo"]
+[ext_resource type="Script" uid="uid://cr8ms1vl7he38" path="res://src/actor/base_actor_template/model_layer/general_skeleton.gd" id="31_hvrqk"]
+[ext_resource type="Script" uid="uid://d3d12a0qu1w0s" path="res://src/actor/base_actor_template/model_layer/combat/hitbox.gd" id="32_uj64o"]
+[ext_resource type="Script" uid="uid://bv67tstcc86ut" path="res://src/actor/base_actor_template/model_layer/combat/item_socket.gd" id="33_6fy4e"]
+[ext_resource type="Script" uid="uid://crm2bre131amp" path="res://src/actor/base_actor_template/model_layer/service/combat_service.gd" id="34_l2lvw"]
+[ext_resource type="Script" uid="uid://c3216fme8im6t" path="res://src/actor/base_actor_template/model_layer/area_awareness/area_awareness.gd" id="35_mctfn"]
+
+[sub_resource type="Resource" id="Resource_tk1cn"]
+script = ExtResource("2_5knf8")
+MAX_HEALTH = 100.0
+MAX_STAMINA = 100.0
+BASE_WALKING_SPEED = 3.0
+health_regen_rate = 1.0
+stamina_regen_rate = 5.0
+metadata/_custom_type_script = "uid://os20griqwht0"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wmdob"]
+_data = {
+&"TPose": ExtResource("3_h02k2"),
+&"awaiting_ripost": ExtResource("4_v3ngs"),
+&"crouch_idle": ExtResource("5_twg77"),
+&"crouch_walk": ExtResource("6_gojmw"),
+&"dance": ExtResource("7_0rpm3"),
+&"death": ExtResource("8_v3nji"),
+&"idle": ExtResource("9_rlqto"),
+&"jump_sprint": ExtResource("10_yg4cx"),
+&"jump_walk": ExtResource("11_5nrja"),
+&"landing_sprint": ExtResource("12_5q5p4"),
+&"landing_walk": ExtResource("13_igkmd"),
+&"midair": ExtResource("14_44yxx"),
+&"slide": ExtResource("15_brdd1"),
+&"sprint": ExtResource("16_yhqja"),
+&"stagger": ExtResource("17_x7y50"),
+&"walk": ExtResource("18_jhpri"),
+&"walk_back": ExtResource("19_3b2d0"),
+&"walk_left": ExtResource("20_biq2n"),
+&"walk_right": ExtResource("21_qx4nc")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iqept"]
+_data = {
+&"slash_1": ExtResource("22_ixu2j"),
+&"slash_2": ExtResource("23_aebum"),
+&"slash_3": ExtResource("24_xt3n0")
+}
+
+[sub_resource type="Curve" id="Curve_af3bb"]
+_data = [Vector2(0.49999, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
+metadata/_snap_count = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2ktk4"]
+radius = 0.297194
+height = 1.89537
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f60rm"]
+radius = 0.0814143
+height = 0.342669
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5knf8"]
+radius = 0.121527
+height = 0.352962
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h02k2"]
+radius = 0.105191
+height = 0.317569
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v3ngs"]
+radius = 0.103932
+height = 0.207865
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gojmw"]
+radius = 0.0478073
+height = 0.274047
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0rpm3"]
+radius = 0.0506703
+height = 0.276145
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v3nji"]
+radius = 0.00529806
+height = 0.0529806
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yg4cx"]
+radius = 0.0606306
+height = 0.274047
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5nrja"]
+radius = 0.0464944
+height = 0.276145
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5q5p4"]
+radius = 0.00529806
+height = 0.0529806
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_igkmd"]
+radius = 0.0901858
+height = 0.405994
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_44yxx"]
+radius = 0.0720041
+height = 0.42099
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yhqja"]
+radius = 0.0718984
+height = 0.405994
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7y50"]
+radius = 0.079404
+height = 0.420991
+
+[node name="ActorModel" type="Node3D"]
+script = ExtResource("1_f60rm")
+stats = SubResource("Resource_tk1cn")
+
+[node name="SkeletonAnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_wmdob"),
+&"combat": SubResource("AnimationLibrary_iqept")
+}
+playback_default_blend_time = 0.4
+script = ExtResource("25_eapmg")
+
+[node name="States" type="Node" parent="."]
+
+[node name="IDLE" type="Node" parent="States"]
+script = ExtResource("26_p1xc8")
+ANIMATION_NAME = "idle"
+priority = 1
+
+[node name="WALK" type="Node" parent="States"]
+script = ExtResource("27_dqton")
+MOVE_SPEED_MODIFIER = null
+ROTATION_SPEED = null
+TURNING_MODIFIER = null
+MINIMUM_DURATION = null
+ANIMATION_NAME = "walk"
+CAN_ROTATE_CHARACTER = null
+CAN_MANAGE_WEAPON = null
+RAGDOLL_MODE = null
+priority = 2
+
+[node name="WALK_LEFT" type="Node" parent="States"]
+script = ExtResource("27_dqton")
+MOVE_SPEED_MODIFIER = null
+ROTATION_SPEED = null
+TURNING_MODIFIER = null
+MINIMUM_DURATION = null
+ANIMATION_NAME = "walk_left"
+CAN_ROTATE_CHARACTER = null
+CAN_MANAGE_WEAPON = null
+RAGDOLL_MODE = null
+priority = 2
+
+[node name="WALK_RIGHT" type="Node" parent="States"]
+script = ExtResource("27_dqton")
+MOVE_SPEED_MODIFIER = null
+ROTATION_SPEED = null
+TURNING_MODIFIER = null
+MINIMUM_DURATION = null
+ANIMATION_NAME = "walk_right"
+CAN_ROTATE_CHARACTER = null
+CAN_MANAGE_WEAPON = null
+RAGDOLL_MODE = null
+priority = 2
+
+[node name="WALK_BACK" type="Node" parent="States"]
+script = ExtResource("27_dqton")
+MOVE_SPEED_MODIFIER = 0.7
+ROTATION_SPEED = null
+TURNING_MODIFIER = null
+MINIMUM_DURATION = null
+ANIMATION_NAME = "walk_back"
+CAN_ROTATE_CHARACTER = null
+CAN_MANAGE_WEAPON = null
+RAGDOLL_MODE = null
+priority = 2
+
+[node name="SPRINT" type="Node" parent="States"]
+script = ExtResource("27_dqton")
+MOVE_SPEED_MODIFIER = 2.0
+ROTATION_SPEED = 1.0
+TURNING_MODIFIER = 3.2
+MINIMUM_DURATION = null
+ANIMATION_NAME = "sprint"
+CAN_ROTATE_CHARACTER = null
+CAN_MANAGE_WEAPON = false
+RAGDOLL_MODE = null
+priority = 3
+
+[node name="MIDAIR" type="Node" parent="States"]
+script = ExtResource("28_s8aji")
+ANIMATION_NAME = "midair"
+CAN_MANAGE_WEAPON = false
+priority = 30
+
+[node name="SLASH_1" type="Node" parent="States"]
+script = ExtResource("29_gkrac")
+damage_curve = SubResource("Curve_af3bb")
+MINIMUM_DURATION = 1
+ANIMATION_NAME = "combat/slash_1"
+CAN_ROTATE_CHARACTER = false
+CAN_MANAGE_WEAPON = false
+priority = 10
+
+[node name="CROUCH_IDLE" type="Node" parent="States"]
+script = ExtResource("26_p1xc8")
+MINIMUM_DURATION = 2
+ANIMATION_NAME = "crouch_idle"
+
+[node name="CROUCH_WALK" type="Node" parent="States"]
+script = ExtResource("27_dqton")
+MOVE_SPEED_MODIFIER = 0.6
+ROTATION_SPEED = null
+TURNING_MODIFIER = null
+MINIMUM_DURATION = null
+ANIMATION_NAME = "crouch_walk"
+CAN_ROTATE_CHARACTER = null
+CAN_MANAGE_WEAPON = null
+RAGDOLL_MODE = null
+priority = 5
+
+[node name="DEAD" type="Node" parent="States"]
+script = ExtResource("30_r1ivo")
+RAGDOLL_MODE = true
+
+[node name="GeneralSkeleton" type="Skeleton3D" parent="."]
+unique_name_in_owner = true
+motion_scale = 0.997919
+bones/0/name = "Hips"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75701e-08, 0.997919, 4.84474e-07)
+bones/0/enabled = true
+bones/0/position = Vector3(6.11943e-08, 0.997877, 0.0148744)
+bones/0/rotation = Quaternion(1.44355e-08, 1.9984e-15, -3.38271e-17, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/name = "Spine"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.91555e-08, 0.0992346, -0.0122733)
+bones/1/enabled = true
+bones/1/position = Vector3(-1.91555e-08, 0.0992346, -0.0122733)
+bones/1/rotation = Quaternion(6.98492e-09, 1.88738e-15, -1.12757e-17, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/2/name = "Chest"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15461e-05, 0.116454, -0.0142234)
+bones/2/enabled = true
+bones/2/position = Vector3(-1.15461e-05, 0.116454, -0.0142234)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/2/scale = Vector3(1, 1, 1)
+bones/3/name = "UpperChest"
+bones/3/parent = 2
+bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.07387e-05, 0.133602, -0.0162646)
+bones/3/enabled = true
+bones/3/position = Vector3(-1.07387e-05, 0.133602, -0.0162646)
+bones/3/rotation = Quaternion(-7.45058e-09, 3.747e-16, 5.21805e-15, 1)
+bones/3/scale = Vector3(1, 1, 1)
+bones/4/name = "Neck"
+bones/4/parent = 3
+bones/4/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.28651e-05, 0.150325, 0.00792905)
+bones/4/enabled = true
+bones/4/position = Vector3(-1.28651e-05, 0.150325, 0.00792905)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/4/scale = Vector3(1, 1, 1)
+bones/5/name = "Head"
+bones/5/parent = 4
+bones/5/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.98839e-06, 0.103218, 0.0314243)
+bones/5/enabled = true
+bones/5/position = Vector3(-8.98839e-06, 0.103218, 0.0314243)
+bones/5/rotation = Quaternion(0, 0, 0, 1)
+bones/5/scale = Vector3(1, 1, 1)
+bones/6/name = "mixamorig_HeadTop_End"
+bones/6/parent = 5
+bones/6/rest = Transform3D(1, -8.72665e-05, -2.0721e-07, 8.72665e-05, 1, 1.16415e-08, 2.07211e-07, -1.16415e-08, 1, -1.45908e-05, 0.184747, 0.066364)
+bones/6/enabled = true
+bones/6/position = Vector3(-1.45908e-05, 0.184747, 0.066364)
+bones/6/rotation = Quaternion(-5.81625e-09, -1.03606e-07, 4.36332e-05, 1)
+bones/6/scale = Vector3(1, 1, 1)
+bones/7/name = "LeftShoulder"
+bones/7/parent = 3
+bones/7/rest = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 0.0610503, 0.0911096, 0.00705552)
+bones/7/enabled = true
+bones/7/position = Vector3(0.0610503, 0.0911096, 0.00705552)
+bones/7/rotation = Quaternion(0.5, 0.5, 0.5, -0.5)
+bones/7/scale = Vector3(1, 1, 1)
+bones/8/name = "LeftUpperArm"
+bones/8/parent = 7
+bones/8/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.0260092, 0.126551, -0.00264827)
+bones/8/enabled = true
+bones/8/position = Vector3(-0.0260092, 0.126551, -0.00264827)
+bones/8/rotation = Quaternion(-2.98023e-08, 1, -2.98023e-08, 2.98023e-08)
+bones/8/scale = Vector3(1, 1, 1)
+bones/9/name = "LeftLowerArm"
+bones/9/parent = 8
+bones/9/rest = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.36078e-07, 0.274047, -2.41995e-05)
+bones/9/enabled = true
+bones/9/position = Vector3(-1.36078e-07, 0.274047, -2.41995e-05)
+bones/9/rotation = Quaternion(-4.21468e-08, -0.707107, 4.21468e-08, 0.707107)
+bones/9/scale = Vector3(1, 1, 1)
+bones/10/name = "LeftHand"
+bones/10/parent = 9
+bones/10/rest = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.43824e-05, 0.276145, 2.65355e-07)
+bones/10/enabled = true
+bones/10/position = Vector3(-2.43824e-05, 0.276145, 2.65355e-07)
+bones/10/rotation = Quaternion(2.13533e-14, 0.707107, 2.13533e-14, 0.707107)
+bones/10/scale = Vector3(1, 1, 1)
+bones/11/name = "LeftThumbMetacarpal"
+bones/11/parent = 10
+bones/11/rest = Transform3D(0, -0.577, 0.816, 0, 0.816, 0.577, -1, 0, 0, -0.0300298, 0.03789, 0.0216681)
+bones/11/enabled = true
+bones/11/position = Vector3(-0.0300298, 0.03789, 0.0216681)
+bones/11/rotation = Quaternion(-0.218749, 0.669616, 0.219818, 0.674865)
+bones/11/scale = Vector3(1, 0.999392, 0.999392)
+bones/12/name = "LeftThumbProximal"
+bones/12/parent = 11
+bones/12/rest = Transform3D(1, 0, 0, 0, 1, 2.98023e-08, 0, -2.98023e-08, 1, -0.0212169, 0.0422885, 0.00389752)
+bones/12/enabled = true
+bones/12/position = Vector3(-0.0212169, 0.0422885, 0.00389752)
+bones/12/rotation = Quaternion(-0.00560215, -0.00278686, -0.000284106, 0.99998)
+bones/12/scale = Vector3(1, 1, 1)
+bones/13/name = "LeftThumbDistal"
+bones/13/parent = 12
+bones/13/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019595, 0.0390545, 0.00359924)
+bones/13/enabled = true
+bones/13/position = Vector3(-0.019595, 0.0390545, 0.00359924)
+bones/13/rotation = Quaternion(-2.98023e-08, 2.98023e-08, 0, 1)
+bones/13/scale = Vector3(1, 1, 1)
+bones/14/name = "mixamorig_LeftHandThumb4"
+bones/14/parent = 13
+bones/14/rest = Transform3D(-0.0648179, -0.442425, -0.89446, 0.0382879, 0.895128, -0.44553, 0.997769, -0.0631253, -0.0410805, -0.0154675, 0.0308281, 0.00284105)
+bones/14/enabled = true
+bones/14/position = Vector3(-0.0154675, 0.0308281, 0.00284105)
+bones/14/rotation = Quaternion(0.142798, -0.707196, 0.179618, 0.668745)
+bones/14/scale = Vector3(1.00058, 1.00049, 1.00015)
+bones/15/name = "LeftIndexProximal"
+bones/15/parent = 10
+bones/15/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0282205, 0.122666, 0.00230742)
+bones/15/enabled = true
+bones/15/position = Vector3(-0.0282205, 0.122666, 0.00230742)
+bones/15/rotation = Quaternion(-1.3411e-07, -8.9407e-08, -0.0001048, 1)
+bones/15/scale = Vector3(1, 1, 1)
+bones/16/name = "LeftIndexIntermediate"
+bones/16/parent = 15
+bones/16/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.98467e-07, 0.0389197, -3.39343e-06)
+bones/16/enabled = true
+bones/16/position = Vector3(-3.98467e-07, 0.0389197, -3.39343e-06)
+bones/16/rotation = Quaternion(5.96046e-08, 0, 6.63102e-05, 1)
+bones/16/scale = Vector3(1, 1, 1)
+bones/17/name = "LeftIndexDistal"
+bones/17/parent = 16
+bones/17/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.48078e-08, 0.0341516, -2.9777e-06)
+bones/17/enabled = true
+bones/17/position = Vector3(7.48078e-08, 0.0341516, -2.9777e-06)
+bones/17/rotation = Quaternion(0, 0, 0, 1)
+bones/17/scale = Vector3(1, 1, 1)
+bones/18/name = "mixamorig_LeftHandIndex4"
+bones/18/parent = 17
+bones/18/rest = Transform3D(0.999968, -4.336e-05, 0.00800332, 4.25106e-05, 1, 8.53471e-05, -0.00800315, -8.49296e-05, 0.999968, 7.32765e-08, 0.0307799, -2.68372e-06)
+bones/18/enabled = true
+bones/18/position = Vector3(7.32765e-08, 0.0307799, -2.68372e-06)
+bones/18/rotation = Quaternion(-4.25516e-05, 0.00400161, 2.14258e-05, 0.999992)
+bones/18/scale = Vector3(1, 1, 1)
+bones/19/name = "LeftMiddleProximal"
+bones/19/parent = 10
+bones/19/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46893e-07, 0.127755, -1.12917e-05)
+bones/19/enabled = true
+bones/19/position = Vector3(-2.46893e-07, 0.127755, -1.12917e-05)
+bones/19/rotation = Quaternion(-5.96046e-08, -5.96046e-08, -2.09659e-05, 1)
+bones/19/scale = Vector3(1, 1, 1)
+bones/20/name = "LeftMiddleIntermediate"
+bones/20/parent = 19
+bones/20/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.29835e-08, 0.0361397, -3.15104e-06)
+bones/20/enabled = true
+bones/20/position = Vector3(-3.29835e-08, 0.0361397, -3.15104e-06)
+bones/20/rotation = Quaternion(0, 5.96046e-08, -2.09212e-05, 1)
+bones/20/scale = Vector3(1, 1, 1)
+bones/21/name = "LeftMiddleDistal"
+bones/21/parent = 20
+bones/21/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.53509e-07, 0.0345976, -3.01659e-06)
+bones/21/enabled = true
+bones/21/position = Vector3(2.53509e-07, 0.0345976, -3.01659e-06)
+bones/21/rotation = Quaternion(0, 0, 0, 1)
+bones/21/scale = Vector3(1, 1, 1)
+bones/22/name = "mixamorig_LeftHandMiddle4"
+bones/22/parent = 21
+bones/22/rest = Transform3D(0.999957, 0.00130735, 0.00915892, -0.00130834, 0.999999, 8.39426e-05, -0.00915863, -9.58473e-05, 0.999958, -3.3833e-07, 0.0368019, -3.20878e-06)
+bones/22/enabled = true
+bones/22/position = Vector3(-3.3833e-07, 0.0368019, -3.20878e-06)
+bones/22/rotation = Quaternion(-4.49301e-05, 0.0045794, -0.000653972, 0.999989)
+bones/22/scale = Vector3(1, 1, 1)
+bones/23/name = "LeftRingProximal"
+bones/23/parent = 10
+bones/23/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0221662, 0.12147, -0.000110689)
+bones/23/enabled = true
+bones/23/position = Vector3(0.0221662, 0.12147, -0.000110689)
+bones/23/rotation = Quaternion(0, 0, 0, 1)
+bones/23/scale = Vector3(1, 1, 1)
+bones/24/name = "LeftRingIntermediate"
+bones/24/parent = 23
+bones/24/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.61969e-07, 0.0360119, -3.1399e-06)
+bones/24/enabled = true
+bones/24/position = Vector3(-3.61969e-07, 0.0360119, -3.1399e-06)
+bones/24/rotation = Quaternion(0, 4.47035e-08, 4.47035e-08, 1)
+bones/24/scale = Vector3(1, 1, 1)
+bones/25/name = "LeftRingDistal"
+bones/25/parent = 24
+bones/25/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.01442e-07, 0.0330731, -3.03626e-06)
+bones/25/enabled = true
+bones/25/position = Vector3(2.01442e-07, 0.0330731, -3.03626e-06)
+bones/25/rotation = Quaternion(5.96046e-08, 4.47035e-08, 0, 1)
+bones/25/scale = Vector3(1, 1, 1)
+bones/26/name = "mixamorig_LeftHandRing4"
+bones/26/parent = 25
+bones/26/rest = Transform3D(0.999889, -0.00153527, 0.0147927, 0.001534, 0.999999, 8.62065e-05, -0.0147927, -6.34307e-05, 0.999891, -1.87951e-08, 0.0366012, -3.19128e-06)
+bones/26/enabled = true
+bones/26/position = Vector3(-1.87951e-08, 0.0366012, -3.19128e-06)
+bones/26/rotation = Quaternion(-3.7393e-05, 0.00739651, 0.000767296, 0.999972)
+bones/26/scale = Vector3(1, 1, 1)
+bones/27/name = "LeftLittleProximal"
+bones/27/parent = 10
+bones/27/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0472583, 0.109082, 0.00225169)
+bones/27/enabled = true
+bones/27/position = Vector3(0.0472583, 0.109082, 0.00225169)
+bones/27/rotation = Quaternion(-8.04663e-07, 2.98023e-08, 0.000210464, 1)
+bones/27/scale = Vector3(1, 1, 1)
+bones/28/name = "LeftLittleIntermediate"
+bones/28/parent = 27
+bones/28/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.16902e-05, 0.0413666, -3.41688e-06)
+bones/28/enabled = true
+bones/28/position = Vector3(-1.16902e-05, 0.0413666, -3.41688e-06)
+bones/28/rotation = Quaternion(5.96046e-08, 7.45058e-08, 6.69509e-05, 1)
+bones/28/scale = Vector3(1, 1, 1)
+bones/29/name = "LeftLittleDistal"
+bones/29/parent = 28
+bones/29/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1759e-05, 0.0259483, -2.45235e-06)
+bones/29/enabled = true
+bones/29/position = Vector3(1.1759e-05, 0.0259483, -2.45235e-06)
+bones/29/rotation = Quaternion(0, 0, 0, 1)
+bones/29/scale = Vector3(1, 1, 1)
+bones/30/name = "mixamorig_LeftHandPinky4"
+bones/30/parent = 29
+bones/30/rest = Transform3D(0.999966, 0.00114366, 0.0081999, -0.00114456, 0.999999, 8.4698e-05, -0.00819963, -9.40056e-05, 0.999967, -1.88594e-07, 0.0292387, -2.54934e-06)
+bones/30/enabled = true
+bones/30/position = Vector3(-1.88594e-07, 0.0292387, -2.54934e-06)
+bones/30/rotation = Quaternion(-4.46583e-05, 0.00409988, -0.000572102, 0.999991)
+bones/30/scale = Vector3(1, 1, 1)
+bones/31/name = "RightShoulder"
+bones/31/parent = 3
+bones/31/rest = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, -0.0610649, 0.0910999, 0.00705562)
+bones/31/enabled = true
+bones/31/position = Vector3(-0.0610649, 0.0910999, 0.00705562)
+bones/31/rotation = Quaternion(0.5, -0.5, -0.5, -0.5)
+bones/31/scale = Vector3(1, 1, 1)
+bones/32/name = "RightUpperArm"
+bones/32/parent = 31
+bones/32/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.026009, 0.12655, -0.00267126)
+bones/32/enabled = true
+bones/32/position = Vector3(0.026009, 0.12655, -0.00267126)
+bones/32/rotation = Quaternion(2.98023e-08, 1, 0, 0)
+bones/32/scale = Vector3(1, 1, 1)
+bones/33/name = "RightLowerArm"
+bones/33/parent = 32
+bones/33/rest = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.07171e-08, 0.274047, 2.36125e-05)
+bones/33/enabled = true
+bones/33/position = Vector3(-2.07171e-08, 0.274047, 2.36125e-05)
+bones/33/rotation = Quaternion(4.21468e-08, 0.707107, 4.21468e-08, 0.707107)
+bones/33/scale = Vector3(1, 1, 1)
+bones/34/name = "RightHand"
+bones/34/parent = 33
+bones/34/rest = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.39482e-05, 0.276145, 1.07469e-07)
+bones/34/enabled = true
+bones/34/position = Vector3(-2.39482e-05, 0.276145, 1.07469e-07)
+bones/34/rotation = Quaternion(-7.45058e-09, -0.707107, 7.45058e-09, 0.707107)
+bones/34/scale = Vector3(1, 1, 1)
+bones/35/name = "RightThumbMetacarpal"
+bones/35/parent = 34
+bones/35/rest = Transform3D(0, 0.577, -0.816, 0, 0.816, 0.577, 1, 0, 0, 0.0300297, 0.0378862, 0.0216748)
+bones/35/enabled = true
+bones/35/position = Vector3(0.0300297, 0.0378862, 0.0216748)
+bones/35/rotation = Quaternion(-0.219365, -0.669047, -0.220541, 0.674994)
+bones/35/scale = Vector3(1, 0.999392, 0.999392)
+bones/36/name = "RightThumbProximal"
+bones/36/parent = 35
+bones/36/rest = Transform3D(1, 0, 0, 0, 1, 2.98023e-08, 0, -2.98023e-08, 1, 0.0212233, 0.0422855, 0.00389541)
+bones/36/enabled = true
+bones/36/position = Vector3(0.0212233, 0.0422855, 0.00389541)
+bones/36/rotation = Quaternion(-0.00636503, 0.00315909, 0.0003995, 0.999975)
+bones/36/scale = Vector3(1, 1, 1)
+bones/37/name = "RightThumbDistal"
+bones/37/parent = 36
+bones/37/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019601, 0.0390517, 0.00359729)
+bones/37/enabled = true
+bones/37/position = Vector3(0.019601, 0.0390517, 0.00359729)
+bones/37/rotation = Quaternion(-1.49012e-08, 1.49012e-08, 2.98023e-08, 1)
+bones/37/scale = Vector3(1, 1, 1)
+bones/38/name = "mixamorig_RightHandThumb4"
+bones/38/parent = 37
+bones/38/rest = Transform3D(-0.0624765, 0.442804, 0.894439, -0.0400887, 0.894899, -0.445832, -0.997848, -0.0637107, -0.0381588, 0.015472, 0.0308259, 0.00283951)
+bones/38/enabled = true
+bones/38/position = Vector3(0.015472, 0.0308259, 0.00283951)
+bones/38/rotation = Quaternion(0.142492, 0.706226, -0.18018, 0.669684)
+bones/38/scale = Vector3(1.00058, 1.00049, 1.00015)
+bones/39/name = "RightIndexProximal"
+bones/39/parent = 34
+bones/39/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0282204, 0.122666, 0.00232882)
+bones/39/enabled = true
+bones/39/position = Vector3(0.0282204, 0.122666, 0.00232882)
+bones/39/rotation = Quaternion(-8.9407e-08, -2.98023e-08, -0.000255704, 1)
+bones/39/scale = Vector3(1, 1, 1)
+bones/40/name = "RightIndexIntermediate"
+bones/40/parent = 39
+bones/40/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6631e-07, 0.0389197, 3.39675e-06)
+bones/40/enabled = true
+bones/40/position = Vector3(3.6631e-07, 0.0389197, 3.39675e-06)
+bones/40/rotation = Quaternion(-1.49012e-08, 5.96046e-08, 8.80957e-05, 1)
+bones/40/scale = Vector3(1, 1, 1)
+bones/41/name = "RightIndexDistal"
+bones/41/parent = 40
+bones/41/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.01806e-08, 0.0341516, 2.98061e-06)
+bones/41/enabled = true
+bones/41/position = Vector3(-9.01806e-08, 0.0341516, 2.98061e-06)
+bones/41/rotation = Quaternion(1.49012e-08, 1.49012e-08, 1.49012e-08, 1)
+bones/41/scale = Vector3(1, 1, 1)
+bones/42/name = "mixamorig_RightHandIndex4"
+bones/42/parent = 41
+bones/42/rest = Transform3D(0.999906, -0.00274691, -0.0134185, 0.00274766, 0.999996, 4.01241e-05, 0.0134183, -7.6973e-05, 0.99991, 2.15067e-08, 0.0307799, 2.68634e-06)
+bones/42/enabled = true
+bones/42/position = Vector3(2.15067e-08, 0.0307799, 2.68634e-06)
+bones/42/rotation = Quaternion(-2.92705e-05, -0.00670935, 0.00137367, 0.999977)
+bones/42/scale = Vector3(1, 1, 1)
+bones/43/name = "RightMiddleProximal"
+bones/43/parent = 34
+bones/43/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56625e-07, 0.127755, 1.09974e-05)
+bones/43/enabled = true
+bones/43/position = Vector3(1.56625e-07, 0.127755, 1.09974e-05)
+bones/43/rotation = Quaternion(-8.9407e-08, 2.98023e-08, -0.000850081, 1)
+bones/43/scale = Vector3(1, 1, 1)
+bones/44/name = "RightMiddleIntermediate"
+bones/44/parent = 43
+bones/44/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.37295e-08, 0.0361397, 3.15412e-06)
+bones/44/enabled = true
+bones/44/position = Vector3(2.37295e-08, 0.0361397, 3.15412e-06)
+bones/44/rotation = Quaternion(0, -5.96046e-08, 0.000322044, 1)
+bones/44/scale = Vector3(1, 1, 1)
+bones/45/name = "RightMiddleDistal"
+bones/45/parent = 44
+bones/45/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.71498e-07, 0.0345976, 3.01954e-06)
+bones/45/enabled = true
+bones/45/position = Vector3(-2.71498e-07, 0.0345976, 3.01954e-06)
+bones/45/rotation = Quaternion(0, 0, 2.98023e-08, 1)
+bones/45/scale = Vector3(1, 1, 1)
+bones/46/name = "mixamorig_RightHandMiddle4"
+bones/46/parent = 45
+bones/46/rest = Transform3D(0.999904, 0.00341795, -0.0133899, -0.00341777, 0.999994, 3.87934e-05, 0.0133899, 6.99058e-06, 0.99991, 3.09658e-07, 0.0368019, 3.21192e-06)
+bones/46/enabled = true
+bones/46/position = Vector3(3.09658e-07, 0.0368019, 3.21192e-06)
+bones/46/rotation = Quaternion(-7.94649e-06, -0.0066951, -0.00170898, 0.999976)
+bones/46/scale = Vector3(1, 1, 1)
+bones/47/name = "RightRingProximal"
+bones/47/parent = 34
+bones/47/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0221663, 0.12147, -8.94954e-05)
+bones/47/enabled = true
+bones/47/position = Vector3(-0.0221663, 0.12147, -8.94954e-05)
+bones/47/rotation = Quaternion(-2.98023e-08, 2.98023e-08, 0.000221595, 1)
+bones/47/scale = Vector3(1, 1, 1)
+bones/48/name = "RightRingIntermediate"
+bones/48/parent = 47
+bones/48/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.43244e-07, 0.036012, 3.14297e-06)
+bones/48/enabled = true
+bones/48/position = Vector3(3.43244e-07, 0.036012, 3.14297e-06)
+bones/48/rotation = Quaternion(2.98023e-08, -2.98023e-08, 0.000112683, 1)
+bones/48/scale = Vector3(1, 1, 1)
+bones/49/name = "RightRingDistal"
+bones/49/parent = 48
+bones/49/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.18639e-07, 0.0330731, 2.88648e-06)
+bones/49/enabled = true
+bones/49/position = Vector3(-2.18639e-07, 0.0330731, 2.88648e-06)
+bones/49/rotation = Quaternion(-2.98023e-08, 2.98023e-08, -2.98023e-08, 1)
+bones/49/scale = Vector3(1, 1, 1)
+bones/50/name = "mixamorig_RightHandRing4"
+bones/50/parent = 49
+bones/50/rest = Transform3D(0.999884, 0.00059476, -0.0152259, -0.000594244, 1, 4.05084e-05, 0.0152259, -3.1439e-05, 0.999884, -2.35559e-10, 0.0366012, 3.1944e-06)
+bones/50/enabled = true
+bones/50/position = Vector3(-2.35559e-10, 0.0366012, 3.1944e-06)
+bones/50/rotation = Quaternion(-1.7983e-05, -0.00761318, -0.000297267, 0.999971)
+bones/50/scale = Vector3(1, 1, 1)
+bones/51/name = "RightLittleProximal"
+bones/51/parent = 34
+bones/51/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0472583, 0.109082, 0.00227072)
+bones/51/enabled = true
+bones/51/position = Vector3(-0.0472583, 0.109082, 0.00227072)
+bones/51/rotation = Quaternion(1.19209e-07, 0, -0.000846475, 1)
+bones/51/scale = Vector3(1, 1, 1)
+bones/52/name = "RightLittleIntermediate"
+bones/52/parent = 51
+bones/52/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55984e-07, 0.0413665, 3.6103e-06)
+bones/52/enabled = true
+bones/52/position = Vector3(2.55984e-07, 0.0413665, 3.6103e-06)
+bones/52/rotation = Quaternion(4.47035e-08, 8.9407e-08, 0.000496626, 1)
+bones/52/scale = Vector3(1, 1, 1)
+bones/53/name = "RightLittleDistal"
+bones/53/parent = 52
+bones/53/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.78861e-07, 0.0259484, 2.26467e-06)
+bones/53/enabled = true
+bones/53/position = Vector3(-3.78861e-07, 0.0259484, 2.26467e-06)
+bones/53/rotation = Quaternion(1.49012e-08, 1.49012e-08, 0, 1)
+bones/53/scale = Vector3(1, 1, 1)
+bones/54/name = "mixamorig_RightHandPinky4"
+bones/54/parent = 53
+bones/54/rest = Transform3D(0.999846, -0.00440439, -0.0169973, 0.00440567, 0.99999, 3.98887e-05, 0.016997, -0.00011475, 0.999856, 1.82928e-07, 0.0292387, 2.55183e-06)
+bones/54/enabled = true
+bones/54/position = Vector3(1.82928e-07, 0.0292387, 2.55183e-06)
+bones/54/rotation = Quaternion(-3.86568e-05, -0.00849891, 0.00220259, 0.999961)
+bones/54/scale = Vector3(1, 1, 1)
+bones/55/name = "LeftUpperLeg"
+bones/55/parent = 0
+bones/55/rest = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 0.0912445, -0.0665639, -0.000553713)
+bones/55/enabled = true
+bones/55/position = Vector3(0.0912445, -0.0665639, -0.000553713)
+bones/55/rotation = Quaternion(-2.27274e-08, 0.000650286, 1, -7.08998e-07)
+bones/55/scale = Vector3(1, 1, 1)
+bones/56/name = "LeftLowerLeg"
+bones/56/parent = 55
+bones/56/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.0024466, 0.405954, -0.00515619)
+bones/56/enabled = true
+bones/56/position = Vector3(-0.0024466, 0.405954, -0.00515619)
+bones/56/rotation = Quaternion(-9.88598e-10, 0.999999, -0.00129878, 1.41578e-08)
+bones/56/scale = Vector3(1, 1, 1)
+bones/57/name = "LeftFoot"
+bones/57/parent = 56
+bones/57/rest = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -0.0024469, 0.420479, 0.0205916)
+bones/57/enabled = true
+bones/57/position = Vector3(-0.0024469, 0.420479, 0.0205916)
+bones/57/rotation = Quaternion(-1.10564e-08, 0.706648, -0.707565, 1.30727e-08)
+bones/57/scale = Vector3(1, 1, 1)
+bones/58/name = "LeftToes"
+bones/58/parent = 57
+bones/58/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.00373522, 0.139666, -0.0720855)
+bones/58/enabled = true
+bones/58/position = Vector3(-0.00373522, 0.139666, -0.0720855)
+bones/58/rotation = Quaternion(1.38168e-14, 1, -2.98023e-08, 2.63776e-14)
+bones/58/scale = Vector3(1, 1, 1)
+bones/59/name = "mixamorig_LeftToe_End"
+bones/59/parent = 58
+bones/59/rest = Transform3D(-0.999726, -0.0142068, 0.018582, -0.0138765, 0.999746, 0.017785, -0.0188299, 0.0175223, -0.999669, -0.00142068, 0.0999746, 0.00175223)
+bones/59/enabled = true
+bones/59/position = Vector3(-0.00142068, 0.0999746, 0.00175223)
+bones/59/rotation = Quaternion(-0.00702157, 0.999893, 0.00882776, 0.00935398)
+bones/59/scale = Vector3(1, 1, 1)
+bones/60/name = "RightUpperLeg"
+bones/60/parent = 0
+bones/60/rest = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -0.0912445, -0.066564, -0.000553846)
+bones/60/enabled = true
+bones/60/position = Vector3(-0.0912445, -0.066564, -0.000553846)
+bones/60/rotation = Quaternion(-2.25963e-08, 0.000672018, 1, -6.98558e-07)
+bones/60/scale = Vector3(1, 1, 1)
+bones/61/name = "RightLowerLeg"
+bones/61/parent = 60
+bones/61/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.00244702, 0.405954, -0.0051429)
+bones/61/enabled = true
+bones/61/position = Vector3(0.00244702, 0.405954, -0.0051429)
+bones/61/rotation = Quaternion(3.07413e-10, 0.999999, -0.00134145, -5.58367e-10)
+bones/61/scale = Vector3(1, 1, 1)
+bones/62/name = "RightFoot"
+bones/62/parent = 61
+bones/62/rest = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 0.00244648, 0.420479, 0.0206054)
+bones/62/enabled = true
+bones/62/position = Vector3(0.00244648, 0.420479, 0.0206054)
+bones/62/rotation = Quaternion(-1.11062e-08, 0.706633, -0.70758, 1.28135e-08)
+bones/62/scale = Vector3(1, 1, 1)
+bones/63/name = "RightToes"
+bones/63/parent = 62
+bones/63/rest = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.00373549, 0.139666, -0.0720855)
+bones/63/enabled = true
+bones/63/position = Vector3(0.00373549, 0.139666, -0.0720855)
+bones/63/rotation = Quaternion(1.7585e-14, 1, -1.19209e-07, -7.53644e-15)
+bones/63/scale = Vector3(1, 1, 1)
+bones/64/name = "mixamorig_RightToe_End"
+bones/64/parent = 63
+bones/64/rest = Transform3D(-0.999742, 0.0141791, -0.0177492, 0.013864, 0.999746, 0.0177516, 0.0179964, 0.0175009, -0.999685, 0.00141791, 0.0999746, 0.00175009)
+bones/64/enabled = true
+bones/64/position = Vector3(-1.29221e-08, 0.0887924, 6.48305e-06)
+bones/64/rotation = Quaternion(0.00701151, 0.999897, 0.00881403, -0.00893733)
+bones/64/scale = Vector3(1, 1, 1)
+script = ExtResource("31_hvrqk")
+
+[node name="RightHandIK" type="SkeletonIK3D" parent="GeneralSkeleton"]
+root_bone = &"RightShoulder"
+tip_bone = &"RightHand"
+target_node = NodePath("../RightHand/RightHandSocket")
+
+[node name="LeftHandIK" type="SkeletonIK3D" parent="GeneralSkeleton"]
+
+[node name="Hips" type="BoneAttachment3D" parent="GeneralSkeleton"]
+transform = Transform3D(1, 6.76543e-17, 3.9968e-15, -6.76541e-17, 1, -2.8871e-08, -3.9968e-15, 2.8871e-08, 1, 6.11943e-08, 0.997877, 0.0148744)
+bone_name = "Hips"
+bone_idx = 0
+use_external_skeleton = true
+external_skeleton = NodePath("..")
+
+[node name="RightHipPosition" type="Marker3D" parent="GeneralSkeleton/Hips"]
+unique_name_in_owner = true
+transform = Transform3D(0.938146, -0.0709311, 0.338897, 0.117241, 0.986048, -0.11817, -0.325786, 0.150594, 0.933373, -0.0564779, 0.18444, 0.425692)
+
+[node name="Hitbox" type="Area3D" parent="GeneralSkeleton/Hips" node_paths=PackedStringArray("model")]
+unique_name_in_owner = true
+transform = Transform3D(0.999987, 0.00501576, -0.000838773, -0.00501276, 0.999981, 0.00354157, 0.000856519, -0.00353733, 0.999993, 0, 0, 0)
+script = ExtResource("32_uj64o")
+model = NodePath("../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/Hips/Hitbox"]
+transform = Transform3D(1, -2.89504e-24, 0, -2.89504e-24, 1, 0, 0, 0, 1, 0, -0.125256, 3.72529e-09)
+shape = SubResource("CapsuleShape3D_2ktk4")
+
+[node name="Head" type="BoneAttachment3D" parent="GeneralSkeleton"]
+transform = Transform3D(1, -1.03459e-14, 8.52096e-15, 1.03459e-14, 1, -2.79397e-08, -8.52096e-15, 2.79397e-08, 1, -4.40963e-05, 1.60071, 0.0114665)
+bone_name = "Head"
+bone_idx = 5
+use_external_skeleton = true
+external_skeleton = NodePath("..")
+
+[node name="ADSPosition" type="Marker3D" parent="GeneralSkeleton/Head"]
+unique_name_in_owner = true
+transform = Transform3D(0.999903, -0.00335132, -0.0135263, 0.00336307, 0.999994, 0.000842988, 0.0135234, -0.000888407, 0.999908, -0.00661776, -0.0926814, 0.486711)
+
+[node name="UpperChest" type="BoneAttachment3D" parent="GeneralSkeleton"]
+transform = Transform3D(1, -1.03459e-14, 8.52096e-15, 1.03459e-14, 1, -2.79397e-08, -8.52096e-15, 2.79397e-08, 1, -2.22428e-05, 1.34717, -0.0278869)
+bone_name = "UpperChest"
+bone_idx = 3
+use_external_skeleton = true
+external_skeleton = NodePath("..")
+
+[node name="RightHand" type="BoneAttachment3D" parent="GeneralSkeleton"]
+transform = Transform3D(-8.0678e-08, -1, 1.19209e-07, -2.79397e-08, -1.19209e-07, -1, 1, -8.0678e-08, -2.79397e-08, -0.737829, 1.43555, -0.0468402)
+bone_name = "RightHand"
+bone_idx = 34
+use_external_skeleton = true
+external_skeleton = NodePath("..")
+
+[node name="RightHandTrackedPosition" type="Marker3D" parent="GeneralSkeleton/RightHand"]
+unique_name_in_owner = true
+
+[node name="RightHandSocket" type="Node3D" parent="GeneralSkeleton/RightHand"]
+unique_name_in_owner = true
+transform = Transform3D(0.0525261, 0.99071, 0.125434, 0.106163, 0.119355, -0.98716, -0.992961, 0.0651684, -0.0989079, 0.023238, 0.0933397, 0.0308982)
+script = ExtResource("33_6fy4e")
+
+[node name="Neck" type="BoneAttachment3D" parent="GeneralSkeleton"]
+transform = Transform3D(1, -1.03459e-14, 8.52096e-15, 1.03459e-14, 1, -2.79397e-08, -8.52096e-15, 2.79397e-08, 1, -3.51079e-05, 1.49749, -0.0199578)
+bone_name = "Neck"
+bone_idx = 4
+use_external_skeleton = true
+external_skeleton = NodePath("..")
+
+[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="GeneralSkeleton"]
+active = false
+
+[node name="Physical Bone Hips" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(1, 1.54895e-06, 1.91573e-07, 4.49928e-14, 0.122744, -0.992438, -1.56075e-06, 0.992438, 0.122744, 5.16165e-08, 1.04749, 0.00873775)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.66454e-14, 5.58794e-09, 0.0499955)
+body_offset = Transform3D(1, 1.54895e-06, 1.91573e-07, 0, 0.122744, -0.992438, -1.56075e-06, 0.992438, 0.122744, -9.57775e-09, 0.0496174, -0.00613665)
+bone_name = "Hips"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone Hips"]
+transform = Transform3D(-4.37089e-08, 0.992438, 0.122743, -0.122746, -0.121815, 0.984934, 0.992438, -0.0150661, 0.121818, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_f60rm")
+
+[node name="Physical Bone Spine" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(0.999994, 0.00143649, 0.00332297, 0.00312655, 0.12002, -0.992767, -0.00182492, 0.99277, 0.120015, -5.73101e-06, 1.15534, -0.0045106)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000189255, 7.18925e-05, 0.0586593)
+body_offset = Transform3D(0.999994, 0.00143649, 0.00332297, 0.00312655, 0.12002, -0.992767, -0.00182492, 0.99277, 0.120015, -5.77305e-06, 0.0582269, -0.0071117)
+bone_name = "Spine"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone Spine"]
+transform = Transform3D(3.28628e-06, 0.992989, 0.118203, -0.121826, -0.117322, 0.985593, 0.992552, -0.0144034, 0.120972, 0.00139354, 0.00457682, -0.0406426)
+shape = SubResource("CapsuleShape3D_5knf8")
+
+[node name="Physical Bone UpperChest" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(-0.999999, 0.00162028, 8.54633e-05, 4.53226e-11, 0.0526729, -0.998612, -0.00162253, -0.998611, -0.0526728, -2.86753e-05, 1.42233, -0.0239224)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13687e-11, -3.72529e-09, 0.075267)
+body_offset = Transform3D(-0.999999, 0.00162028, 8.54633e-05, 0, 0.0526729, -0.998612, -0.00162253, -0.99861, -0.0526728, -6.43255e-06, 0.0751625, 0.00396452)
+bone_name = "UpperChest"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone UpperChest"]
+transform = Transform3D(2.58887e-06, -0.998696, -0.0510526, 0.0542931, -0.0509771, 0.997223, -0.998525, -0.00277439, 0.0542222, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_h02k2")
+
+[node name="Physical Bone Head" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(-1, 0.000206915, 7.43272e-05, 6.13247e-12, 0.338066, -0.941122, -0.00021986, -0.941122, -0.338066, -5.13917e-05, 1.69308, 0.0446485)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.00222e-12, -2.42144e-08, 0.0981525)
+body_offset = Transform3D(-1, 0.000206915, 7.43272e-05, 0, 0.338066, -0.941122, -0.00021986, -0.941122, -0.338066, -7.2954e-06, 0.0923735, 0.033182)
+bone_name = "Head"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone Head"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_v3ngs")
+
+[node name="Physical Bone LeftUpperArm" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(-5.92685e-08, 8.82457e-05, -1, 0.00562305, -0.999984, -8.82446e-05, -0.999984, -0.00562305, -4.36942e-07, 0.324602, 1.43564, -0.0468405)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.48505e-10, -5.95746e-08, 0.137023)
+body_offset = Transform3D(0.999984, 0.00562308, 4.9655e-07, 0, 8.83056e-05, -1, -0.00562308, 0.999984, 8.83042e-05, -6.70552e-08, 0.137023, -1.20401e-05)
+bone_name = "LeftUpperArm"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone LeftUpperArm"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_gojmw")
+
+[node name="Physical Bone LeftLowerArm" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(-6.02497e-08, 8.83598e-05, -1, 0.0108824, -0.999941, -8.83553e-05, -0.999941, -0.0108824, -9.01318e-07, 0.599698, 1.43567, -0.0468403)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.94544e-09, -3.18322e-08, 0.138072)
+body_offset = Transform3D(-0.0108824, 0.999941, 8.82957e-05, -3.55271e-15, 8.83009e-05, -1, -0.999941, -0.0108824, -9.60925e-07, -1.21593e-05, 0.138072, 1.30385e-07)
+bone_name = "LeftLowerArm"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone LeftLowerArm"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_0rpm3")
+
+[node name="Physical Bone LeftHand" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(-1.35625e-08, 0.698954, -0.715167, 0.810937, 0.418468, 0.408982, 0.585134, -0.579955, -0.566807, 0.756716, 1.42484, -0.0318253)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.37722e-08, 2.04891e-08, 0.0264903)
+body_offset = Transform3D(-0.585134, 0.579955, 0.566807, -1.03615e-10, 0.698954, -0.715167, -0.810937, -0.418468, -0.408982, -0.0150149, 0.018945, 0.0108341)
+bone_name = "LeftHand"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone LeftHand"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_v3nji")
+
+[node name="Physical Bone RightUpperArm" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(5.96046e-08, -8.61623e-05, 1, 0.000877406, 1, 8.61622e-05, -1, 0.000877406, 1.35204e-07, -0.324661, 1.43558, -0.0468403)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.21302e-10, -4.57203e-09, 0.137024)
+body_offset = Transform3D(-1, 0.000877378, 7.55969e-08, 0, 8.61623e-05, -1, -0.000877378, -1, -8.61622e-05, -1.11759e-08, 0.137024, 1.18017e-05)
+bone_name = "RightUpperArm"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone RightUpperArm"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_yg4cx")
+
+[node name="Physical Bone RightLowerArm" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(6.01389e-08, -8.6843e-05, 1, -0.00448749, 0.99999, 8.68424e-05, -0.99999, -0.00448749, -3.29569e-07, -0.599757, 1.43904, -0.0468403)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56001e-05, -0.00347664, 0.138073)
+body_offset = Transform3D(-0.00448752, 0.99999, 8.67232e-05, 3.55271e-15, 8.67241e-05, -1, -0.99999, -0.00448752, -3.89176e-07, 0.0034647, 0.138073, 5.21541e-08)
+bone_name = "RightLowerArm"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone RightLowerArm"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_5nrja")
+
+[node name="Physical Bone RightHand" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(1.43878e-07, -0.699027, 0.715095, -0.81085, 0.418512, 0.409109, -0.585254, -0.579835, -0.566806, -0.756772, 1.42471, -0.0318253)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.58794e-09, 4.51691e-08, 0.0264903)
+body_offset = Transform3D(-0.585254, -0.579835, -0.566806, 0, 0.699027, -0.715095, 0.81085, -0.418512, -0.409108, 0.0150149, 0.0189431, 0.0108374)
+bone_name = "RightHand"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone RightHand"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_5q5p4")
+
+[node name="Physical Bone LeftUpperLeg" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(-0.903453, -0.428645, -0.00602697, -0.000555977, -0.0128875, 0.999917, -0.428687, 0.903381, 0.011405, 0.0925465, 0.726595, 0.0120037)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.91894e-05, 1.28825e-05, 0.204735)
+body_offset = Transform3D(0.903453, 0.428645, 0.00602555, -2.82947e-06, 0.0140618, -0.999901, -0.428687, 0.903364, 0.0127054, -0.00130168, 0.204715, -0.00258322)
+bone_name = "LeftUpperLeg"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone LeftUpperLeg"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_igkmd")
+
+[node name="Physical Bone LeftLowerLeg" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(-0.992963, 0.118284, 0.00583071, -0.000154615, -0.0505289, 0.998723, 0.118428, 0.991693, 0.0501916, 0.0924686, 0.315127, -0.000876016)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55335e-06, 2.90107e-06, 0.210494)
+body_offset = Transform3D(-0.992963, 0.118284, 0.00583213, -3.98199e-07, 0.0492428, -0.998787, -0.118428, -0.991758, -0.0488962, -0.00122345, 0.210239, 0.0102958)
+bone_name = "LeftLowerLeg"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone LeftLowerLeg"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_44yxx")
+
+[node name="Physical Bone RightUpperLeg" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(-0.902661, 0.43031, 0.00603453, 0.000577015, -0.0128121, 0.999918, 0.430352, 0.90259, 0.0113167, -0.0924677, 0.728333, 0.0120219)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.18826e-06, 4.94299e-07, 0.202997)
+body_offset = Transform3D(0.902661, -0.43031, -0.00603593, 1.19384e-07, 0.0140258, -0.999902, 0.430352, 0.902572, 0.0126606, 0.00122351, 0.202977, -0.00257145)
+bone_name = "RightUpperLeg"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone RightUpperLeg"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_yhqja")
+
+[node name="Physical Bone RightLowerLeg" type="PhysicalBone3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D"]
+transform = Transform3D(-0.993, -0.117973, -0.0058197, 0.000157024, -0.0505895, 0.99872, -0.118116, 0.991727, 0.0502539, -0.0924674, 0.315683, -0.000880274)
+joint_type = 5
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55079e-06, 5.30547e-05, 0.209941)
+body_offset = Transform3D(-0.993, -0.117973, -0.00581831, -2.66009e-07, 0.0492615, -0.998786, 0.118116, -0.991794, -0.0489167, 0.00122324, 0.209684, 0.0103228)
+bone_name = "RightLowerLeg"
+joint_constraints/x/linear_limit_enabled = true
+joint_constraints/x/linear_limit_upper = 0.0
+joint_constraints/x/linear_limit_lower = 0.0
+joint_constraints/x/linear_limit_softness = 0.7
+joint_constraints/x/linear_spring_enabled = false
+joint_constraints/x/linear_spring_stiffness = 0.0
+joint_constraints/x/linear_spring_damping = 0.0
+joint_constraints/x/linear_equilibrium_point = 0.0
+joint_constraints/x/linear_restitution = 0.5
+joint_constraints/x/linear_damping = 1.0
+joint_constraints/x/angular_limit_enabled = false
+joint_constraints/x/angular_limit_upper = 0.0
+joint_constraints/x/angular_limit_lower = 0.0
+joint_constraints/x/angular_limit_softness = 0.5
+joint_constraints/x/angular_restitution = 0.0
+joint_constraints/x/angular_damping = 1.0
+joint_constraints/x/erp = 0.5
+joint_constraints/x/angular_spring_enabled = true
+joint_constraints/x/angular_spring_stiffness = 0.0
+joint_constraints/x/angular_spring_damping = 0.0
+joint_constraints/x/angular_equilibrium_point = 0.0
+joint_constraints/y/linear_limit_enabled = true
+joint_constraints/y/linear_limit_upper = 0.0
+joint_constraints/y/linear_limit_lower = 0.0
+joint_constraints/y/linear_limit_softness = 0.7
+joint_constraints/y/linear_spring_enabled = false
+joint_constraints/y/linear_spring_stiffness = 0.0
+joint_constraints/y/linear_spring_damping = 0.0
+joint_constraints/y/linear_equilibrium_point = 0.0
+joint_constraints/y/linear_restitution = 0.5
+joint_constraints/y/linear_damping = 1.0
+joint_constraints/y/angular_limit_enabled = true
+joint_constraints/y/angular_limit_upper = 0.0
+joint_constraints/y/angular_limit_lower = 0.0
+joint_constraints/y/angular_limit_softness = 0.5
+joint_constraints/y/angular_restitution = 0.0
+joint_constraints/y/angular_damping = 1.0
+joint_constraints/y/erp = 0.5
+joint_constraints/y/angular_spring_enabled = false
+joint_constraints/y/angular_spring_stiffness = 0.0
+joint_constraints/y/angular_spring_damping = 0.0
+joint_constraints/y/angular_equilibrium_point = 0.0
+joint_constraints/z/linear_limit_enabled = true
+joint_constraints/z/linear_limit_upper = 0.0
+joint_constraints/z/linear_limit_lower = 0.0
+joint_constraints/z/linear_limit_softness = 0.7
+joint_constraints/z/linear_spring_enabled = false
+joint_constraints/z/linear_spring_stiffness = 0.0
+joint_constraints/z/linear_spring_damping = 0.0
+joint_constraints/z/linear_equilibrium_point = 0.0
+joint_constraints/z/linear_restitution = 0.5
+joint_constraints/z/linear_damping = 1.0
+joint_constraints/z/angular_limit_enabled = true
+joint_constraints/z/angular_limit_upper = 0.0
+joint_constraints/z/angular_limit_lower = 0.0
+joint_constraints/z/angular_limit_softness = 0.5
+joint_constraints/z/angular_restitution = 0.0
+joint_constraints/z/angular_damping = 1.0
+joint_constraints/z/erp = 0.5
+joint_constraints/z/angular_spring_enabled = false
+joint_constraints/z/angular_spring_stiffness = 0.0
+joint_constraints/z/angular_spring_damping = 0.0
+joint_constraints/z/angular_equilibrium_point = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneralSkeleton/PhysicalBoneSimulator3D/Physical Bone RightLowerLeg"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_x7y50")
+
+[node name="CombatService" type="Node" parent="."]
+script = ExtResource("34_l2lvw")
+
+[node name="AreaAwareness" type="Node3D" parent="."]
+script = ExtResource("35_mctfn")

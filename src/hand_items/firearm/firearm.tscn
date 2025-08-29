@@ -15,3 +15,10 @@ transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.0443
 
 [node name="Sketchfab_Scene" parent="." instance=ExtResource("2_qeshs")]
 transform = Transform3D(-2.26797e-09, 0, -0.0518851, 0, 0.0518851, 0, 0.0518851, 0, -2.26797e-09, 0, 0, 0)
+
+[node name="MuzzleRaycast" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.0632124, 0.128724)
+enabled = false
+target_position = Vector3(0, -2000, 0)
+collide_with_areas = true
+collide_with_bodies = false

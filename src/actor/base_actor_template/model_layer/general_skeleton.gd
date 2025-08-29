@@ -20,12 +20,33 @@ func disable_hands_ik():
 	right_hand_ik.stop()
 	left_hand_ik.stop()
 
-func rotate_head_vertically(pitch: float):
+#func rotate_head_vertically(pitch: float):
+	#var pose :Transform3D = get_bone_global_pose(head_bone.bone_idx)
+	#pose = pose.looking_at(
+		#pose.origin + Vector3(0, sin(pitch), cos(pitch)),
+		#Vector3.UP,
+		#true
+	#)
+#
+	#set_bone_global_pose_override(head_bone.bone_idx, pose, 1, true)
+func rotate_head(pitch: float, yaw: float):
 	var pose :Transform3D = get_bone_global_pose(head_bone.bone_idx)
 	pose = pose.looking_at(
 		pose.origin + Vector3(0, sin(pitch), cos(pitch)),
 		Vector3.UP,
 		true
 	)
-
 	set_bone_global_pose_override(head_bone.bone_idx, pose, 1, true)
+
+func ragdoll():
+	disable_hands_ik()
+	clear_bones_global_pose_override()
+	var simulator: PhysicalBoneSimulator3D = $PhysicalBoneSimulator3D
+	simulator.active = true
+	simulator.physical_bones_start_simulation()
+
+func stop_ragdoll():
+	var simulator: PhysicalBoneSimulator3D = $PhysicalBoneSimulator3D
+	if simulator:
+		simulator.physical_bones_stop_simulation()
+		simulator.reset_physics_interpolation()

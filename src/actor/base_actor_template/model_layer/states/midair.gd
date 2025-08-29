@@ -9,6 +9,7 @@ var jump_direction : Vector3
 var landing_height : float = 1.163
 
 func _update(input: InputData, delta: float):
+	process_input_vector(input, delta)
 	apply_gravity_and_move(input, delta)
 
 func _state_transition_logic(input : InputData) -> String:
@@ -25,21 +26,16 @@ func _state_transition_logic(input : InputData) -> String:
 		#return State.Id.LAND_WALK
 	#else:
 		#return self.identifier
-#
-#
-#func _update(_input : InputDataResource, delta: float):
-	#apply_gravity(delta)
-#
-#
-#func process_input_vector(input : InputDataResource, delta : float):
-	#var input_direction: Vector3 = (controller.camera_mount.basis * Vector3(-input.input_direction.x, 0, -input.input_direction.y)).normalized()
-	#var input_delta_vector: Vector3 = input_direction * DELTA_VECTOR_LENGTH
-#
-	#jump_direction = (jump_direction + input_delta_vector * delta).limit_length(clamp(controller.velocity.length(), 1, 999999))
-	#controller.look_at(controller.global_position - jump_direction)
-#
-	#var new_velocity: Vector3 = (controller.velocity + input_delta_vector * delta).limit_length(controller.velocity.length())
-	#controller.velocity = new_velocity
+
+func process_input_vector(input : InputData, delta : float):
+	var input_direction: Vector3 = (controller.camera_mount.basis * Vector3(-input.input_direction.x, 0, -input.input_direction.y)).normalized()
+	var input_delta_vector: Vector3 = input_direction * DELTA_VECTOR_LENGTH
+
+	jump_direction = (jump_direction + input_delta_vector * delta).limit_length(clamp(controller.velocity.length(), 1, 999999))
+	controller.look_at(controller.global_position - jump_direction)
+
+	var new_velocity: Vector3 = (controller.velocity + input_delta_vector * delta).limit_length(controller.velocity.length())
+	controller.velocity = new_velocity
 #
 #
 #func on_enter_state():

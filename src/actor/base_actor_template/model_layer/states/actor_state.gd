@@ -5,6 +5,7 @@ extends Node
 @export var ANIMATION_NAME: String = "dance"
 @export var CAN_ROTATE_CHARACTER: bool = true
 @export var CAN_MANAGE_WEAPON := true
+@export var RAGDOLL_MODE: bool = false
 
 @export var priority: int = 0
 
@@ -18,7 +19,7 @@ var controller: ActorController
 ######## Core ########
 func default_transition_logic(input_data: InputData) -> String:
 	if(self.MINIMUM_DURATION > 0 and self.execution_time() > self.MINIMUM_DURATION):
-		print("total duration reached for state %s, changing" % self.name)
+#		print("total duration reached for state %s, changing" % self.name)
 		return best_affordable_state(input_data)
 
 	check_combos(input_data)
@@ -43,7 +44,6 @@ func enter():
 			model.skeleton.enable_hands_ik(current_item.right_hand_grip, null)
 
 	elif has_item_equipped:
-		print("disabling ik - animations control it the weapon's position")
 		item_socket.get_item().disable_ik()
 		model.skeleton.disable_hands_ik()
 	self._enter()
@@ -113,6 +113,15 @@ func execution_is_between(start_time: float, end_time: float) -> bool:
 	return t >= start_time and t <= end_time
 
 func update(input: InputData, delta: float):
+	if RAGDOLL_MODE:
+		controller.get_node("CollisionShape").disabled = true
+		if model.animation_player.is_playing():
+			model.animation_player.stop()
+		model.skeleton.ragdoll()
+		return
+
+	model.skeleton.stop_ragdoll()
+	controller.get_node("CollisionShape").disabled = false
 	model.skeleton.clear_bones_global_pose_override()
 	if CAN_ROTATE_CHARACTER:
 		var target_rotation := input.camera_rotation.y + PI
@@ -121,10 +130,19 @@ func update(input: InputData, delta: float):
 		var new_quat := current_quat.slerp(target_quat, 5.0 * delta)
 		controller.rotation = new_quat.get_euler()
 
-		model.skeleton.rotate_head_vertically(input.camera_rotation.x)
+		model.skeleton.rotate_head(input.camera_rotation.x, input.camera_rotation.y)
 
 
 	self._update(input, delta)
+
+######## Combat ########
+func react_on_hit(hit: DamageData):
+	model.stats.receive_damage(hit.amount)
+	model.on_hit.emit(hit)
+	if controller.is_on_floor():
+		controller.velocity = Vector3.ZERO
+	if model.stats.current_health <= 0:
+		try_force_state("DEAD")
 
 ######## Interface ########
 func _state_transition_logic(input_data: InputData) -> String:
