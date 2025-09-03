@@ -17,18 +17,10 @@ func enable_hands_ik(right_hand_target: Node3D, left_hand_target: Node3D):
 		left_hand_ik.start()
 
 func disable_hands_ik():
+	print("desligando IK das maos")
 	right_hand_ik.stop()
 	left_hand_ik.stop()
 
-#func rotate_head_vertically(pitch: float):
-	#var pose :Transform3D = get_bone_global_pose(head_bone.bone_idx)
-	#pose = pose.looking_at(
-		#pose.origin + Vector3(0, sin(pitch), cos(pitch)),
-		#Vector3.UP,
-		#true
-	#)
-#
-	#set_bone_global_pose_override(head_bone.bone_idx, pose, 1, true)
 func rotate_head(pitch: float, yaw: float):
 	var pose :Transform3D = get_bone_global_pose(head_bone.bone_idx)
 	pose = pose.looking_at(

@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 		set_physics_process(false)
 		return
 
-	var input_data = watched_service.gather_input()
+	var input_data = watched_service.gather_input(delta)
 	if input_data == null:
 		return
 

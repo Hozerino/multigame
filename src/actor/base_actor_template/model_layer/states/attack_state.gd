@@ -6,7 +6,7 @@ class_name AttackState
 var is_hurting = false
 
 # os metodos enter() e exit() ja existem, se mexer neles vai ferrar a logica de get_progress
-func _enter():
+func _enter(input_data: InputData):
 	model.controller.velocity = Vector3.ZERO
 
 func _exit():

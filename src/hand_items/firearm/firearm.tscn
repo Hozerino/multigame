@@ -6,6 +6,7 @@
 [node name="Firearm" type="Node3D"]
 script = ExtResource("1_qeshs")
 USES_IK = true
+SLOT = "RIGHT_HAND"
 
 [node name="RightHandGrip" type="Marker3D" parent="."]
 transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -0.0208802, 0.0090971, -0.138896)
@@ -22,3 +23,6 @@ enabled = false
 target_position = Vector3(0, -2000, 0)
 collide_with_areas = true
 collide_with_bodies = false
+
+[node name="ADSCenter" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0861462, -0.0998143)

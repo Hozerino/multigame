@@ -14,10 +14,7 @@ func _ready():
 	view.model = model
 	model.switch_to("IDLE")
 	assert(model.current_state != null, "Please be sure to set an initial state for the model. If you already did that, sorry")
-	model.combat_service.equip(model.combat_service.right_hand_socket.get_item()) # Equip the default weapon from the scene tree
 
 func _physics_process(delta: float) -> void:
-	if (Input.is_key_label_pressed(KEY_1)):
-		model.combat_service.equip(load("res://src/hand_items/firearm/firearm.tscn").instantiate())
-	var input: InputData = input_gatherer_service.gather_input()
+	var input: InputData = input_gatherer_service.gather_input(delta)
 	model.tick(input, delta)

@@ -2,8 +2,10 @@ extends Node3D
 class_name FPSCameraMount
 
 @onready var controller: ActorController = $".."
-@onready var player_camera = $Camera3D
+@onready var player_camera: Camera3D = $Camera3D
 @export var model: ActorModel
+
+@onready var default_fov := player_camera.fov
 
 var mouse_is_captured := false
 var yaw := 0.0
@@ -13,10 +15,16 @@ func _enter_tree() -> void:
 	top_level = true
 
 
-func _process(_delta: float) -> void:
-	# Rotate controller with yaw (turn body where camera looks)
-	#controller.rotation.y = yaw
+func _process(delta: float) -> void:
 	global_position = model.skeleton.head_bone.global_position
+
+	var target_fov := default_fov  # Default FOV
+	var item: HoldableModel =  model.combat_service.right_hand_socket.get_item()
+
+	if item and item is Firearm and item.is_ads:
+		target_fov = 40.0  # ADS FOV
+	var fov_speed := 5.0
+	player_camera.fov = lerp(player_camera.fov, target_fov, fov_speed * delta)
 
 
 func _input(event: InputEvent) -> void:

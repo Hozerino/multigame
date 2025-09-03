@@ -1,10 +1,12 @@
 class_name ActorState
 extends Node
 
-@export var MINIMUM_DURATION: int = -1
+@export var MINIMUM_DURATION: float = -1
 @export var ANIMATION_NAME: String = "dance"
+
 @export var CAN_ROTATE_CHARACTER: bool = true
-@export var CAN_MANAGE_WEAPON := true
+@export var CAN_INTERACT_WITH_HAND_ITEMS := true
+
 @export var RAGDOLL_MODE: bool = false
 
 @export var priority: int = 0
@@ -30,23 +32,19 @@ func default_transition_logic(input_data: InputData) -> String:
 
 	return self._state_transition_logic(input_data)
 
-func enter():
+func enter(input_data: InputData):
 	_state_enter_time = Time.get_unix_time_from_system()
 	model.stats.pay(self)
-	# TODO ao inves de esconder a arma, prende ela na maozinha
-	var item_socket: ItemSocket = model.combat_service.right_hand_socket
-	var has_item_equipped = model.combat_service.right_hand_socket.has_item()
+	if RAGDOLL_MODE:
+			controller.get_node("CollisionShape").disabled = true
+			if model.animation_player.is_playing():
+				model.animation_player.stop()
+			model.skeleton.ragdoll()
+			return
 
-	if CAN_MANAGE_WEAPON and has_item_equipped:
-		var current_item = model.combat_service.right_hand_socket.get_item()
-		if current_item.USES_IK:
-			model.combat_service.right_hand_socket.get_item().enable_ik()
-			model.skeleton.enable_hands_ik(current_item.right_hand_grip, current_item.left_hand_grip)
-
-	elif has_item_equipped:
-		item_socket.get_item().disable_ik()
-		model.skeleton.disable_hands_ik()
-	self._enter()
+	model.skeleton.stop_ragdoll()
+	controller.get_node("CollisionShape").disabled = false
+	self._enter(input_data)
 
 func exit():
 	self._exit()
@@ -113,25 +111,16 @@ func execution_is_between(start_time: float, end_time: float) -> bool:
 	return t >= start_time and t <= end_time
 
 func update(input: InputData, delta: float):
-	if RAGDOLL_MODE:
-		controller.get_node("CollisionShape").disabled = true
-		if model.animation_player.is_playing():
-			model.animation_player.stop()
-		model.skeleton.ragdoll()
-		return
-
-	model.skeleton.stop_ragdoll()
-	controller.get_node("CollisionShape").disabled = false
 	model.skeleton.clear_bones_global_pose_override()
 	if CAN_ROTATE_CHARACTER:
 		var target_rotation := input.camera_rotation.y + PI
 		var current_quat := Quaternion.from_euler(controller.rotation)
 		var target_quat := Quaternion.from_euler(Vector3(0, target_rotation, 0))
-		var new_quat := current_quat.slerp(target_quat, 5.0 * delta)
+		var new_quat := current_quat.slerp(target_quat, 10.0 * delta)
 		controller.rotation = new_quat.get_euler()
 
 		model.skeleton.rotate_head(input.camera_rotation.x, input.camera_rotation.y)
-	
+
 	self._update(input, delta)
 
 ######## Combat ########
@@ -147,7 +136,7 @@ func react_on_hit(hit: DamageData):
 func _state_transition_logic(input_data: InputData) -> String:
 	return self.name
 
-func _enter():
+func _enter(input_data: InputData):
 	pass
 
 func _exit():

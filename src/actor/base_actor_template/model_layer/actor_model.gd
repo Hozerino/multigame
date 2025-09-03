@@ -16,7 +16,7 @@ var states_table: Dictionary[String, ActorState]
 var states_priority_table: Dictionary[String, int] = {
 		"IDLE": 0,
 		"CROUCH_IDLE": 1,
-		
+
 		# walking
 		"WALK": 1,
 		"WALK_LEFT": 2,
@@ -27,6 +27,7 @@ var states_priority_table: Dictionary[String, int] = {
 
 		# sprint
 		"SPRINT": 8,
+		"CHANGE_ITEM": 9,
 		"SLASH_1": 10,
 		"MIDAIR": 20,
 		"DEAD": 1000
@@ -53,17 +54,17 @@ func _ready() -> void:
 func tick(input : InputData, delta : float):
 	combat_service.tick(input, delta)
 	var next_state_name :String = current_state.default_transition_logic(input)
-	if next_state_name != "" and current_state.name != next_state_name:
-		switch_to(next_state_name)
+	if next_state_name != "" and next_state_name != current_state.name:
+		switch_to(next_state_name, input)
 	current_state.update(input, delta)
 	stats.tick(delta)
 
-func switch_to(next_state_name : String):
+func switch_to(next_state_name : String, input : InputData = null):
 	if current_state:
 		print("%s -> %s" % [current_state.name, next_state_name] )
 		current_state.exit()
 	current_state = states_table[next_state_name]
-	current_state.enter()
+	current_state.enter(input)
 	on_state_changed.emit()
 	if not current_state.RAGDOLL_MODE:
 		animation_player.play(current_state.ANIMATION_NAME)

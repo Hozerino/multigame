@@ -10,7 +10,8 @@ func set_item(new_item: HoldableModel, actor: ActorModel):
 		return
 	var current_item: HoldableModel = get_item()
 	if current_item and current_item != new_item:
-		current_item.queue_free()
+		push_error("Trying to set item on occupied socket, removing current item first")
+		remove_item()
 
 	current_item = new_item
 	# TODO melhorar esse fix um dia
@@ -19,4 +20,14 @@ func set_item(new_item: HoldableModel, actor: ActorModel):
 	current_item.holder = actor
 
 func get_item() -> HoldableModel:
-	return get_child(0)
+	if get_child_count() > 0:
+		if get_child_count() > 1:
+			push_error("ItemSocket has more than one child, returning the first one")
+		return get_child(0)
+
+	return null
+
+func remove_item() -> void:
+	var current_item: HoldableModel = get_item()
+	if current_item:
+		current_item.free()

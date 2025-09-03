@@ -2,29 +2,30 @@
 
 [ext_resource type="Script" uid="uid://bq8vjvwxn31f3" path="res://src/hand_items/firearm/firearm.gd" id="1_xpspc"]
 [ext_resource type="PackedScene" uid="uid://bpjh385gdhedd" path="res://assets/models/low-poly-m4-assault-rifle/m4.fbx" id="3_mapoo"]
-
-[sub_resource type="Curve" id="Curve_q5tks"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
+[ext_resource type="Script" uid="uid://vn74sgxyxnu8" path="res://src/hand_items/firearm/firearm_view.gd" id="3_xpspc"]
 
 [node name="AssaultRifle" type="Node3D"]
+top_level = true
 script = ExtResource("1_xpspc")
-time_to_recover = 0.2
-recover_curve = SubResource("Curve_q5tks")
 USES_IK = true
 
 [node name="RightHandGrip" type="Marker3D" parent="."]
-transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -0.0208802, -0.0849379, -0.0577503)
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -0.0208802, -0.120555, -0.0577503)
 
 [node name="LeftHandGrip" type="Marker3D" parent="."]
-transform = Transform3D(-0.658733, -0.658733, -0.363511, -0.257041, -0.257041, 0.93159, -0.707107, 0.707107, -9.27259e-08, 0.0556681, 0.0346281, 0.272681)
+transform = Transform3D(-0.658733, -0.658733, -0.363511, -0.257041, -0.257041, 0.93159, -0.707107, 0.707107, -9.27259e-08, 0.0556681, -0.000988796, 0.272681)
 
 [node name="MuzzleRaycast" type="RayCast3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.074174, 0.518172)
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.00373575, 0.663766)
 enabled = false
 target_position = Vector3(0, -2000, 0)
 collide_with_areas = true
 collide_with_bodies = false
 
 [node name="m4" parent="." instance=ExtResource("3_mapoo")]
-transform = Transform3D(-3.49691e-09, 0, -0.08, 0, 0.08, 0, 0.08, 0, -3.49691e-09, 0, -0.0341523, 0.186061)
+transform = Transform3D(-3.49691e-09, 0, -0.08, 0, 0.08, 0, 0.08, 0, -3.49691e-09, 0, -0.0697692, 0.186061)
+script = ExtResource("3_xpspc")
+
+[node name="ADSCenter" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0841819, -0.0223853)
+gizmo_extents = 0.08
