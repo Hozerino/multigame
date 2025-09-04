@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://cfkdqaqa2tful"]
+
+[sub_resource type="Curve" id="Curve_w6wuu"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1.72706), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_mapoo"]
+curve = SubResource("Curve_w6wuu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gs147"]
+particle_flag_damping_as_friction = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 0, 0)
+spread = 108.297
+gravity = Vector3(0, 0, 15)
+linear_accel_min = -21.3
+linear_accel_max = -7.87
+scale_over_velocity_curve = SubResource("CurveTexture_mapoo")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bccx1"]
+albedo_color = Color(0.687215, 0.687215, 0.687215, 1)
+emission_enabled = true
+emission = Color(0.79696, 0.854901, 0.542702, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_eyk13"]
+material = SubResource("StandardMaterial3D_bccx1")
+radius = 0.08
+height = 0.07
+
+[node name="MuzzleFlash" type="GPUParticles3D"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 0, 0, 0)
+emitting = false
+amount = 4
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_gs147")
+draw_pass_1 = SubResource("SphereMesh_eyk13")

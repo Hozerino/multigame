@@ -44,6 +44,11 @@ func enter(input_data: InputData):
 
 	model.skeleton.stop_ragdoll()
 	controller.get_node("CollisionShape").disabled = false
+	if CAN_ROTATE_CHARACTER:
+		model.skeleton.head_ik.active = true
+	else:
+		model.skeleton.head_ik.active = false
+
 	self._enter(input_data)
 
 func exit():
@@ -111,15 +116,13 @@ func execution_is_between(start_time: float, end_time: float) -> bool:
 	return t >= start_time and t <= end_time
 
 func update(input: InputData, delta: float):
-	model.skeleton.clear_bones_global_pose_override()
 	if CAN_ROTATE_CHARACTER:
 		var target_rotation := input.camera_rotation.y + PI
 		var current_quat := Quaternion.from_euler(controller.rotation)
 		var target_quat := Quaternion.from_euler(Vector3(0, target_rotation, 0))
 		var new_quat := current_quat.slerp(target_quat, 10.0 * delta)
 		controller.rotation = new_quat.get_euler()
-
-		model.skeleton.rotate_head(input.camera_rotation.x, input.camera_rotation.y)
+		
 
 	self._update(input, delta)
 

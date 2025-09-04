@@ -41,7 +41,7 @@ func _update(input: InputData) -> void:
 		target_transform = holder.area_awareness.ads_position.global_transform * ads_center_offset
 	else:
 		target_transform = holder.area_awareness.right_hip_position.global_transform
-		target_transform.rotated(Vector3.RIGHT, input.camera_rotation.y) # (left as-is)
+#		target_transform.rotated(Vector3.RIGHT, input.camera_rotation.y)
 
 	# --- recoil recovery (time-based, independent of engine processing flags) ---
 	var now := Time.get_ticks_msec() / 1000.0
@@ -65,7 +65,7 @@ func _update(input: InputData) -> void:
 
 
 	# --- smooth blend toward the final transform ---
-	_lerp_toward(target_transform, 0.7)
+	_lerp_toward(target_transform, 0.5)
 
 
 func shoot():
@@ -96,8 +96,10 @@ func shoot():
 			ignored_hitboxes.append(collider as Hitbox)
 
 
-func _process(delta: float) -> void:
-	if Engine.is_editor_hint() and get_parent() is Node3D:
-		var target_transform = get_parent().global_transform * ads_center_offset
-		target_transform.rotated(Vector3.RIGHT, 0) # (left as-is)
-		_lerp_toward(target_transform, 0.7)
+#func _process(delta: float) -> void:
+#	super._process(delta)
+#	if Engine.is_editor_hint() and get_parent() is Node3D and top_level:
+#		print("dynamic")
+#		var target_transform = get_parent().global_transform * ads_center_offset
+#		target_transform.rotated(Vector3.RIGHT, 0) # (left as-is)
+#		global_transform = target_transform

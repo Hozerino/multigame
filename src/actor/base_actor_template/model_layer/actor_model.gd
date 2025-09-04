@@ -11,6 +11,8 @@ class_name ActorModel
 
 @export var stats: ActorModelStats
 
+var last_known_input_data: InputData
+
 var states_table: Dictionary[String, ActorState]
 
 var states_priority_table: Dictionary[String, int] = {
@@ -52,6 +54,7 @@ func _ready() -> void:
 	pass
 
 func tick(input : InputData, delta : float):
+	last_known_input_data = input
 	combat_service.tick(input, delta)
 	var next_state_name :String = current_state.default_transition_logic(input)
 	if next_state_name != "" and next_state_name != current_state.name:

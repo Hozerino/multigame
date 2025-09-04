@@ -60,7 +60,7 @@ func update_character_ik():
 	print("item atual: %s" % str(current_item))
 	print("---------------")
 	if current_item:
-		if current_item.USES_IK:
+		if current_item.USES_IK and model.current_state.CAN_INTERACT_WITH_HAND_ITEMS:
 			current_item.top_level = true
 			model.skeleton.enable_hands_ik(current_item.right_hand_grip, current_item.left_hand_grip)
 			return

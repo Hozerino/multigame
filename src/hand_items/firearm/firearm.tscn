@@ -4,15 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://cf3fo610cj66j" path="res://assets/models/g17_low_poly_gun/scene.gltf" id="2_qeshs"]
 
 [node name="Firearm" type="Node3D"]
+top_level = true
 script = ExtResource("1_qeshs")
 USES_IK = true
 SLOT = "RIGHT_HAND"
 
 [node name="RightHandGrip" type="Marker3D" parent="."]
-transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -0.0208802, 0.0090971, -0.138896)
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -0.0208802, -0.00994344, -0.138896)
 
 [node name="LeftHandGrip" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.0443969, 0.0248416, -0.0278037)
+transform = Transform3D(-4.37114e-08, -4.37114e-08, -1, -1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, 0.0500936, -0.0121398, -0.101034)
 
 [node name="Sketchfab_Scene" parent="." instance=ExtResource("2_qeshs")]
 transform = Transform3D(-2.26797e-09, 0, -0.0518851, 0, 0.0518851, 0, 0.0518851, 0, -2.26797e-09, 0, 0, 0)
