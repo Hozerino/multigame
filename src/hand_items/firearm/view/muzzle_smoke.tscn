@@ -1,0 +1,43 @@
+[gd_scene load_steps=9 format=3 uid="uid://cfkdqaqa2tful"]
+
+[ext_resource type="Script" uid="uid://dwsrkc3y88tkq" path="res://src/common/auto_delete_particles.gd" id="1_1ghii"]
+
+[sub_resource type="Curve" id="Curve_1ghii"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ghl4x"]
+curve = SubResource("Curve_1ghii")
+
+[sub_resource type="Curve" id="Curve_ivb2d"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.201044, 0.236842), 0.47995, 0.47995, 0, 0, Vector2(1, 0.0986842), -0.489949, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_6273s"]
+curve = SubResource("Curve_ivb2d")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q2hms"]
+direction = Vector3(0, 0, -1)
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0.8, 0)
+damping_curve = SubResource("CurveTexture_ghl4x")
+scale_curve = SubResource("CurveTexture_6273s")
+collision_mode = 1
+collision_friction = 1.0
+collision_bounce = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fb3n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ki74"]
+material = SubResource("StandardMaterial3D_1fb3n")
+
+[node name="SmokeParticles" type="GPUParticles3D"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 0, 0, 0)
+amount = 7
+lifetime = 0.5
+explosiveness = 1.0
+randomness = 0.34
+process_material = SubResource("ParticleProcessMaterial_q2hms")
+draw_pass_1 = SubResource("BoxMesh_7ki74")
+script = ExtResource("1_1ghii")

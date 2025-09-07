@@ -91,7 +91,7 @@ func shoot():
 			var damage := DamageData.new()
 			damage.amount = 8.0
 			damage.position = collision_point
-			damage.impact_normal = -muzzle_raycast.get_collision_normal()
+			damage.impact_normal = muzzle_raycast.get_collision_normal()
 			damage.damage_type = "BULLET"
 			(collider as Hitbox).hit(damage)
 			ignored_hitboxes.append(collider as Hitbox)

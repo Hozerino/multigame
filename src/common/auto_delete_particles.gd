@@ -1,4 +1,5 @@
 extends GPUParticles3D
+class_name AutoDeleteParticles
 
 var _timer: Timer
 

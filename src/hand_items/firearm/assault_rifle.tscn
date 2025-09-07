@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bq8vjvwxn31f3" path="res://src/hand_items/firearm/firearm.gd" id="1_xpspc"]
 [ext_resource type="PackedScene" uid="uid://cg40wfvbsotcm" path="res://src/DEBUG/fake_hand.tscn" id="2_w6wuu"]
 [ext_resource type="PackedScene" uid="uid://bpjh385gdhedd" path="res://assets/models/low-poly-m4-assault-rifle/m4.fbx" id="3_mapoo"]
-[ext_resource type="Script" uid="uid://vn74sgxyxnu8" path="res://src/hand_items/firearm/glock_view.gd" id="3_xpspc"]
+[ext_resource type="Script" uid="uid://vn74sgxyxnu8" path="res://src/hand_items/firearm/firearm_view.gd" id="3_xpspc"]
 
 [node name="AssaultRifle" type="Node3D"]
 top_level = true
@@ -38,6 +38,11 @@ collide_with_bodies = false
 [node name="m4" parent="." instance=ExtResource("3_mapoo")]
 transform = Transform3D(-3.49691e-09, 0, -0.08, 0, 0.08, 0, 0.08, 0, -3.49691e-09, 0, -0.0697692, 0.186061)
 script = ExtResource("3_xpspc")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="m4"]
+transform = Transform3D(-5.46392e-07, 0, 12.5, 0, 12.5, 0, -12.5, 0, -5.46392e-07, 6.05206, 0.880933, -0.000897672)
+visible = false
+light_color = Color(0.76588, 0.765657, 0, 1)
 
 [node name="ADSCenter" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0841819, -0.0223853)

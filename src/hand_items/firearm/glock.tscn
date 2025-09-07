@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://0oridtv7ldrb"]
+[gd_scene load_steps=5 format=3 uid="uid://0oridtv7ldrb"]
 
 [ext_resource type="Script" uid="uid://bq8vjvwxn31f3" path="res://src/hand_items/firearm/firearm.gd" id="1_p63m7"]
 [ext_resource type="PackedScene" uid="uid://cg40wfvbsotcm" path="res://src/DEBUG/fake_hand.tscn" id="2_jnahg"]
 [ext_resource type="PackedScene" uid="uid://cf3fo610cj66j" path="res://assets/models/g17_low_poly_gun/scene.gltf" id="3_glna0"]
+[ext_resource type="Script" uid="uid://vn74sgxyxnu8" path="res://src/hand_items/firearm/firearm_view.gd" id="4_jnahg"]
 
 [node name="Glock" type="Node3D"]
 top_level = true
@@ -22,9 +23,6 @@ transform = Transform3D(-0.178109, 0.0343485, -0.983412, -0.956073, 0.230407, 0.
 [node name="FakeHand" parent="LeftHandGrip" instance=ExtResource("2_jnahg")]
 side = "LEFT"
 
-[node name="Sketchfab_Scene" parent="." instance=ExtResource("3_glna0")]
-transform = Transform3D(-2.26797e-09, 0, -0.0518851, 0, 0.0518851, 0, 0.0518851, 0, -2.26797e-09, 0, 0, 0)
-
 [node name="MuzzleRaycast" type="RayCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.0632124, 0.128724)
 enabled = false
@@ -34,3 +32,12 @@ collide_with_bodies = false
 
 [node name="ADSCenter" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0861462, -0.315484)
+
+[node name="View" parent="." instance=ExtResource("3_glna0")]
+transform = Transform3D(-2.26797e-09, 0, -0.0518851, 0, 0.0518851, 0, 0.0518851, 0, -2.26797e-09, 0, 0, 0)
+script = ExtResource("4_jnahg")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="View"]
+transform = Transform3D(-8.42465e-07, 0, 19.2734, 0, 19.2734, 0, -19.2734, 0, -8.42465e-07, 3.08763, 1.26402, -1.34965e-07)
+visible = false
+light_color = Color(0.76588, 0.765657, 0, 1)

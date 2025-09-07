@@ -21,4 +21,5 @@ func emit_blood(dmg: DamageData):
 	var blood: GPUParticles3D = blood_scene.instantiate()
 	get_tree().current_scene.add_child(blood)
 	blood.global_position = dmg.position
-	blood.global_transform.basis.z = -dmg.impact_normal
+	blood.global_transform.basis.z = dmg.impact_normal.normalized()
+	blood.global_transform = blood.global_transform.orthonormalized()

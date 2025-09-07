@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3 uid="uid://dorcnqm76qrw2"]
 
-[ext_resource type="Script" uid="uid://d4e0cjcnd2ck4" path="res://src/actor/base_actor_template/view_layer/blood_effect.gd" id="1_j5ffh"]
+[ext_resource type="Script" uid="uid://dwsrkc3y88tkq" path="res://src/common/auto_delete_particles.gd" id="1_j5ffh"]
 
 [sub_resource type="Curve" id="Curve_j5ffh"]
 _limits = [0.0, 3.0, 0.0, 1.0]
-_data = [Vector2(0, 0.808989), 0.0, 0.0, 0, 0, Vector2(0.492462, 1.31461), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.00089, 0.0, 0, 0]
+_data = [Vector2(0, 0.733887), 0.0, 0.0, 0, 0, Vector2(0.843342, 1.40039), -6.26831, -6.26831, 0, 0, Vector2(1, 0), -3.00089, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_b8qpk"]
@@ -19,7 +19,7 @@ collision_friction = 1.0
 collision_bounce = 0.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pgdvd"]
-albedo_color = Color(1, 0, 0, 1)
+albedo_color = Color(0.933326, 4.81308e-06, 9.62615e-07, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_hax7i"]
 material = SubResource("StandardMaterial3D_pgdvd")
