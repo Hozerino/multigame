@@ -13,9 +13,9 @@ func _enter(input_data: InputData):
 	if input_data.user_interface.has("hotbar_1"):
 		change_to_item = preload("res://src/hand_items/firearm/assault_rifle.tscn")
 	elif input_data.user_interface.has("hotbar_2"):
-		change_to_item = preload("res://src/hand_items/melee/melee_weapon.tscn")
+		change_to_item = preload("res://src/hand_items/melee/sword.tscn")
 	elif input_data.user_interface.has("hotbar_3"):
-		change_to_item = preload("res://src/hand_items/firearm/firearm.tscn")
+		change_to_item = preload("res://src/hand_items/firearm/glock.tscn")
 
 func _update(input: InputData, delta: float):
 	pass

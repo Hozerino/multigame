@@ -5,6 +5,7 @@ class_name Firearm
 signal shot
 
 var is_ads = false
+@export_group("Shooting Settings")
 @export var interval_between_shots := 0.09
 
 # Recoil configuration
@@ -18,10 +19,15 @@ var is_ads = false
 var last_shot_time := 0.0
 var _recoil_offset: Vector2 = Vector2.ZERO           # x = horizontal (yaw), y = vertical (pitch)
 var _last_update_time := 0.0
+var can_shoot := true
+
+var trigger_being_pressed = false
 
 @onready var muzzle_raycast: RayCast3D = $MuzzleRaycast
 @onready var ads_center_offset: Transform3D = transform * $ADSCenter.transform.affine_inverse()
 
+func _ready() -> void:
+	top_level = true
 
 func primary(input: InputData):
 	var current_time = Time.get_ticks_msec() / 1000.0
@@ -29,12 +35,13 @@ func primary(input: InputData):
 		last_shot_time = current_time
 		shoot()
 
-
 func secondary(input: InputData):
 	is_ads = !is_ads
 
 
 func _update(input: InputData) -> void:
+	if(!INTERACTABLE):
+		is_ads = false
 	# --- keep your existing base transform logic untouched ---
 	var target_transform: Transform3D
 	if is_ads:
@@ -91,11 +98,10 @@ func shoot():
 			damage.amount = 8.0
 			damage.position = collision_point
 			damage.impact_normal = -muzzle_raycast.get_collision_normal()
-			damage.damage_type = DamageData.DamageType.BULLET
+			damage.damage_type = "BULLET"
 			(collider as Hitbox).hit(damage)
 			ignored_hitboxes.append(collider as Hitbox)
-
-
+			
 #func _process(delta: float) -> void:
 #	super._process(delta)
 #	if Engine.is_editor_hint() and get_parent() is Node3D and top_level:

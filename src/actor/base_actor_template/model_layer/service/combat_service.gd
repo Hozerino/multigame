@@ -14,9 +14,6 @@ class_name CombatService
 
 func tick(input_data: InputData, delta: float) -> void:
 	parse_input(input_data)
-	var right_item: HoldableModel = right_hand_socket.get_item()
-	if right_item:
-			right_item.update(input_data)
 	update_character_ik()
 
 func equip(weapon: HoldableModel, override: bool = false) -> bool:
@@ -25,7 +22,8 @@ func equip(weapon: HoldableModel, override: bool = false) -> bool:
 		weapon.queue_free()
 		return false
 
-	# unequip current weapon first
+	var target_socket: ItemSocket = choose_hand(weapon)
+
 	if weapon.SLOT == "BOTH_HANDS":
 		right_hand_socket.remove_item()
 		left_hand_socket.remove_item()
@@ -34,7 +32,6 @@ func equip(weapon: HoldableModel, override: bool = false) -> bool:
 	elif weapon.SLOT == "LEFT_HAND":
 		left_hand_socket.remove_item()
 
-	var target_socket: ItemSocket = choose_hand(weapon)
 	if target_socket:
 		target_socket.set_item(weapon, model)
 	return true
@@ -57,10 +54,8 @@ func can_equip(weapon: HoldableModel) -> bool:
 
 func update_character_ik():
 	var current_item: HoldableModel = right_hand_socket.get_item()
-	print("item atual: %s" % str(current_item))
-	print("---------------")
 	if current_item:
-		if current_item.USES_IK and model.current_state.CAN_INTERACT_WITH_HAND_ITEMS:
+		if current_item.USES_IK and (model.current_state.CAN_INTERACT_WITH_HAND_ITEMS or current_item.SLOT == "BOTH_HANDS"):
 			current_item.top_level = true
 			model.skeleton.enable_hands_ik(current_item.right_hand_grip, current_item.left_hand_grip)
 			return
@@ -70,16 +65,16 @@ func update_character_ik():
 
 
 func parse_input(input_data: InputData):
-	var right_item: HoldableModel = right_hand_socket.get_item()
+	if input_data.combat_actions.has("CHANGE_ITEM"):
+		input_data.desired_states.append("CHANGE_ITEM")
 
-	# pro futuro: fazer o input_data ter slot_1, slot_2 etc
-	# e passar essa info (se eh 1 ou 2) pro change_item atraves do input_data
-	if model.current_state.CAN_INTERACT_WITH_HAND_ITEMS:
-		if input_data.combat_actions.has("CHANGE_ITEM"):
-			input_data.desired_states.append("CHANGE_ITEM")
-		elif right_item:
-			if input_data.combat_actions.has("PRIMARY"):
-				right_item.primary(input_data)
-			elif input_data.combat_actions.has("SECONDARY"):
-				if right_item:
-					right_item.secondary(input_data)
+	var right_item: HoldableModel = right_hand_socket.get_item()
+	if model.current_state.CAN_INTERACT_WITH_HAND_ITEMS and right_item:
+		right_item.INTERACTABLE = true
+		right_item.process_input(input_data)
+		return
+
+	# tipo um 'finally'
+	if right_item:
+		right_item.INTERACTABLE = false
+		right_item.update(input_data)

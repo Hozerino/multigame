@@ -9,9 +9,10 @@ func _physics_process(_delta):
 			on_area_contact(area)
 
 func on_area_contact(area : Node3D):
-	if area is Hurtbox and (area as Hurtbox).is_attacking: # se a area ta atacando msm
+	if area is Hurtbox and (area as Hurtbox).is_attacking and not self in (area as Hurtbox).ignore_hitboxes: # se a area ta atacando msm
 		area = area as Hurtbox
 		model.current_state.react_on_hit(area.get_damage_data())
+		area.ignore_hitboxes.append(self)
 
 func hit(damage: DamageData):
 	model.current_state.react_on_hit(damage)

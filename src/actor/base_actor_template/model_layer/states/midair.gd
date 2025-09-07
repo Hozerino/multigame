@@ -27,17 +27,43 @@ func _state_transition_logic(input : InputData) -> String:
 	#else:
 		#return self.identifier
 
-func process_input_vector(input : InputData, delta : float):
-	var input_direction: Vector3 = (controller.camera_mount.basis * Vector3(-input.input_direction.x, 0, -input.input_direction.y)).normalized()
-	var input_delta_vector: Vector3 = input_direction * DELTA_VECTOR_LENGTH
+# the Walk moves like this:
+#func _update(input : InputData, delta : float):
+#	#process_input_vector(input, delta)
+#	var move_input: Vector2 = input.input_direction.normalized()
+#	var yaw = input.camera_rotation.y  # yaw is stored in X, pitch in Y
+#
+#	# Convert 2D input (WASD) into 3D direction
+#	var forward = Vector3(sin(yaw), 0, cos(yaw))
+#	var right = Vector3(forward.z, 0, -forward.x)  # perpendicular to forward
+#
+#	var move_dir = (forward * move_input.y + right * move_input.x).normalized()
+#
+#	# Apply to velocity
+#	model.controller.velocity.x = move_dir.x * get_desired_speed()
+#	model.controller.velocity.z = move_dir.z * get_desired_speed()
+#
+#	apply_gravity_and_move(input, delta)
 
-	jump_direction = (jump_direction + input_delta_vector * delta).limit_length(clamp(controller.velocity.length(), 1, 999999))
-	controller.look_at(controller.global_position - jump_direction)
+func process_input_vector(input : InputData, delta : float):
+	if input.input_direction == Vector2.ZERO:
+		return
+
+	var input_direction: Vector3 = (controller.basis * Vector3(-input.input_direction.x, 0, -input.input_direction.y)).normalized()
+	var input_delta_vector: Vector3 = input_direction * DELTA_VECTOR_LENGTH
 
 	var new_velocity: Vector3 = (controller.velocity + input_delta_vector * delta).limit_length(controller.velocity.length())
 	controller.velocity = new_velocity
+	controller.look_at(controller.velocity, Vector3.UP)
+#	var input_direction: Vector3 = (controller.camera_mount.basis * Vector3(-input.input_direction.x, 0, -input.input_direction.y)).normalized()
+#	var input_delta_vector: Vector3 = input_direction * DELTA_VECTOR_LENGTH
 #
+#	jump_direction = (jump_direction + input_delta_vector * delta).limit_length(clamp(controller.velocity.length(), 1, 999999))
+#	controller.look_at(controller.global_position - jump_direction)
 #
+#	var new_velocity: Vector3 = (controller.velocity + input_delta_vector * delta).limit_length(controller.velocity.length())
+#	controller.velocity = new_velocity
+
 #func on_enter_state():
 	## the clamp construction is here to
 	## 1) prevent look_at annoying errors when our velocity is zero and it can't look_at properly

@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://cg40wfvbsotcm"]
+
+[ext_resource type="Script" uid="uid://c4pg87ixxueb8" path="res://src/DEBUG/fake_hand.gd" id="1_hac5h"]
+
+[node name="FakeHand" type="CSGCombiner3D"]
+script = ExtResource("1_hac5h")
+
+[node name="RIGHTHAND" type="CSGBox3D" parent="."]
+transform = Transform3D(0.930755, -0.258279, -0.258819, 0.26739, 0.963589, 4.20754e-29, 0.249395, -0.0692056, 0.965926, -0.00154135, 0.0557849, -0.00625898)
+size = Vector3(0.134033, 0.0852051, 0.0432129)
+
+[node name="RIGHTHAND2" type="CSGBox3D" parent="."]
+transform = Transform3D(0.912839, 0.315813, -0.258819, -0.326954, 0.94504, -5.14482e-29, 0.244594, 0.0846219, 0.965926, 0.0545168, 0.109677, 0.00697294)
+size = Vector3(0.0194091, 0.127441, 0.029419)
+
+[node name="RIGHTHAND3" type="CSGBox3D" parent="."]
+transform = Transform3D(0.930755, -0.258279, -0.258819, 0.26739, 0.963589, 4.20754e-29, 0.249395, -0.0692056, 0.965926, -0.0233604, 0.143952, -0.0186848)
+size = Vector3(0.0871277, 0.112915, 0.0222626)
+
+[node name="LEFTHAND" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.930755, 0.258279, -0.258819, 0.26739, 0.963589, -3.55271e-15, 0.249395, -0.0692056, -0.965926, -0.00181439, 0.0557849, -0.0114641)
+size = Vector3(0.134033, 0.0852051, 0.0432129)
+
+[node name="LEFTHAND2" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.912839, -0.315813, -0.258819, -0.326954, 0.94504, -1.65809e-15, 0.244594, 0.0846219, -0.965926, -0.0569781, 0.109677, 0.00510576)
+size = Vector3(0.0194091, 0.127441, 0.029419)
+
+[node name="LEFTHAND3" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.930755, 0.258279, -0.258819, 0.26739, 0.963589, -3.55271e-15, 0.249395, -0.0692056, -0.965926, 0.0232944, 0.143952, -0.0116125)
+size = Vector3(0.0871277, 0.112915, 0.0222626)

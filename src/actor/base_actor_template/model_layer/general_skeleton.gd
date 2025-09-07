@@ -18,7 +18,6 @@ func enable_hands_ik(right_hand_target: Node3D, left_hand_target: Node3D):
 		left_hand_ik.active = true
 
 func disable_hands_ik():
-	print("desligando IK das maos")
 	right_hand_ik.active = false
 	left_hand_ik.active = false
 	

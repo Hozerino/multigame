@@ -17,7 +17,7 @@ func set_item(new_item: HoldableModel, actor: ActorModel):
 	# TODO melhorar esse fix um dia
 	if not current_item in self.get_children(): add_child(current_item)
 	current_item.global_transform = global_transform
-	current_item.holder = actor
+	current_item.set_holder(actor)
 
 func get_item() -> HoldableModel:
 	if get_child_count() > 0:

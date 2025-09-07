@@ -20,4 +20,5 @@ func emit_blood(dmg: DamageData):
 	print("sangrando")
 	var blood: GPUParticles3D = blood_scene.instantiate()
 	blood.global_position = dmg.position
+	blood.global_transform.basis.z = -dmg.impact_normal
 	get_tree().current_scene.add_child(blood)

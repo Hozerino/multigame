@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dodbyx8itjyqr"]
+
+[ext_resource type="Script" uid="uid://ct1lvpdp3fvyt" path="res://src/hand_items/melee/melee_weapon.gd" id="1_8d8k8"]
+[ext_resource type="Script" uid="uid://bhilny85r4ioe" path="res://src/actor/base_actor_template/model_layer/combat/hurtbox.gd" id="2_pef0t"]
+
+[sub_resource type="Curve" id="Curve_8d8k8"]
+_data = [Vector2(0.301149, 1), 0.0, 0.0, 0, 0, Vector2(0.942529, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d8vj7"]
+radius = 0.210918
+
+[node name="Fist" type="Node3D" node_paths=PackedStringArray("hurtbox")]
+top_level = true
+script = ExtResource("1_8d8k8")
+primary_attack_state = "RIGHT_PUNCH"
+hurtbox = NodePath("HurtBox")
+hurtbox_activation = SubResource("Curve_8d8k8")
+SLOT = "RIGHT_HAND"
+
+[node name="RightHandGrip" type="Marker3D" parent="."]
+transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="LeftHandGrip" type="Marker3D" parent="."]
+
+[node name="HurtBox" type="Area3D" parent="."]
+transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("2_pef0t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox"]
+shape = SubResource("SphereShape3D_d8vj7")

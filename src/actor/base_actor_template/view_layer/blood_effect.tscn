@@ -25,6 +25,7 @@ material = SubResource("StandardMaterial3D_pgdvd")
 size = Vector3(0.1, 0.1, 0.1)
 
 [node name="Blood" type="GPUParticles3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
 amount = 40
 lifetime = 2.0
 explosiveness = 1.0

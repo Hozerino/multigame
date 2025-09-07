@@ -4,7 +4,7 @@ extends GodotIK
 
 @export var model: ActorModel
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if active and model and model.skeleton and model.skeleton.head_bone:
 		var input_data = model.last_known_input_data
 		var pitch: float = input_data.camera_rotation.x

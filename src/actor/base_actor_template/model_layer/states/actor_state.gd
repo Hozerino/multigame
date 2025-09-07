@@ -80,12 +80,12 @@ func initialize_combos():
 			combos.append(child)
 			child.from_state = self
 
-func check_combos(input: InputData) -> String:
+func check_combos(input: InputData):
 	for combo: Combo in combos:
 		if combo.meets_trigger_requirements(input) and model.stats.can_pay(combo.to_state):
 			# TODO usar queue no lugar de forced, mas ai precisa fazer queue timing etc
+			print("forcando hein")
 			try_force_state(combo.to_state.name)
-	return self.name
 
 ######## Forced state ########
 var forced_state: String
@@ -115,6 +115,11 @@ func execution_is_between(start_time: float, end_time: float) -> bool:
 	var t: float = execution_time()
 	return t >= start_time and t <= end_time
 
+func execution_progress_percent() -> float:
+	if MINIMUM_DURATION <= 0:
+		return 1.0
+	return clamp(execution_time() / MINIMUM_DURATION, 0.0, 1.0)
+
 func update(input: InputData, delta: float):
 	if CAN_ROTATE_CHARACTER:
 		var target_rotation := input.camera_rotation.y + PI
@@ -122,7 +127,7 @@ func update(input: InputData, delta: float):
 		var target_quat := Quaternion.from_euler(Vector3(0, target_rotation, 0))
 		var new_quat := current_quat.slerp(target_quat, 10.0 * delta)
 		controller.rotation = new_quat.get_euler()
-		
+
 
 	self._update(input, delta)
 

@@ -1,12 +1,7 @@
 extends Resource
 class_name DamageData
 
-enum DamageType {
-	BULLET,
-	SLASH
-}
-
-var damage_type: DamageType
+var damage_type: String
 var amount: float
 var position: Vector3
 var impact_normal: Vector3

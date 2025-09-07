@@ -4,7 +4,6 @@ class_name InputGatherer extends Node
 
 func gather_input(delta: float) -> InputData:
 	var response = InputData.new()
-	response._delta = delta
 	response.camera_rotation = camera_mount.rotation
 
 	# Gather movement input
@@ -23,7 +22,7 @@ func gather_input(delta: float) -> InputData:
 	if response.desired_states.is_empty():
 		response.desired_states.append("IDLE")
 
-	_debug_print(response)
+#	_debug_print(response)
 	return response
 
 func _process_movement_states(response: InputData) -> void:

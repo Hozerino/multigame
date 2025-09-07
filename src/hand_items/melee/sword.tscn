@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://c3ncsmngtfw6k"]
+
+[ext_resource type="Script" uid="uid://ct1lvpdp3fvyt" path="res://src/hand_items/melee/melee_weapon.gd" id="1_58job"]
+[ext_resource type="PackedScene" uid="uid://cnpll450o28v0" path="res://assets/models/Sting-Sword lowpoly.fbx" id="2_860wk"]
+[ext_resource type="Script" uid="uid://bhilny85r4ioe" path="res://src/actor/base_actor_template/model_layer/combat/hurtbox.gd" id="3_860wk"]
+[ext_resource type="PackedScene" uid="uid://cg40wfvbsotcm" path="res://src/DEBUG/fake_hand.tscn" id="3_uchs3"]
+
+[sub_resource type="Curve" id="Curve_uchs3"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.117241, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mg8v4"]
+height = 0.805679
+radius = 0.0786133
+
+[node name="Sword" type="Node3D" node_paths=PackedStringArray("hurtbox")]
+script = ExtResource("1_58job")
+hurtbox = NodePath("Hurtbox")
+hurtbox_activation = SubResource("Curve_uchs3")
+
+[node name="view" parent="." instance=ExtResource("2_860wk")]
+transform = Transform3D(2.98023e-08, 1.9, -8.30518e-08, 0, -8.30518e-08, -1.9, -1.9, 0, 0, 0, 0.366627, 0)
+
+[node name="Hurtbox" type="Area3D" parent="."]
+transform = Transform3D(2.98023e-08, 1, -4.37114e-08, 0, -4.37114e-08, -1, -1, 2.98023e-08, -8.88178e-16, 0, 0.366627, 0)
+script = ExtResource("3_860wk")
+DAMAGE = 10.0
+DAMAGE_TYPE = "SLASH"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -7.72599e-09, -0.17675)
+shape = SubResource("CylinderShape3D_mg8v4")
+
+[node name="RightHandGrip" type="Marker3D" parent="."]
+transform = Transform3D(0.525161, -0.403411, -0.74931, 0.850722, 0.226255, 0.474427, -0.021854, -0.886604, 0.462012, 0.074171, 0.0640522, 0.0719969)
+
+[node name="FakeHand" parent="RightHandGrip" instance=ExtResource("3_uchs3")]
+side = "RIGHT"
+
+[node name="LeftHandGrip" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0891567, 0)
+
+[node name="FakeHand" parent="LeftHandGrip" instance=ExtResource("3_uchs3")]
+transform = Transform3D(0.0138184, -0.192541, -0.981192, 0.997435, 0.0715845, 0, 0.0702382, -0.978675, 0.193036, -0.0352079, 0, 0)

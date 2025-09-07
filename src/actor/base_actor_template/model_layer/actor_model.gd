@@ -31,6 +31,8 @@ var states_priority_table: Dictionary[String, int] = {
 		"SPRINT": 8,
 		"CHANGE_ITEM": 9,
 		"SLASH_1": 10,
+		"RIGHT_PUNCH": 10,
+		"LEFT_PUNCH": 10,
 		"MIDAIR": 20,
 		"DEAD": 1000
 	}

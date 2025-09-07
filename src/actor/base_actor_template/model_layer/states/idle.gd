@@ -9,3 +9,6 @@ func _state_transition_logic(input : InputData) -> String:
 
 func _enter(input_data: InputData):
 	controller.velocity = Vector3.ZERO
+
+func _update(input: InputData, delta: float):
+	apply_gravity_and_move(input, delta)
