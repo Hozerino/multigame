@@ -11,6 +11,7 @@ point_count = 3
 curve = SubResource("Curve_j5ffh")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pgdvd"]
+direction = Vector3(0, 0, -1)
 initial_velocity_max = 6.3
 scale_over_velocity_curve = SubResource("CurveTexture_b8qpk")
 collision_mode = 1
@@ -25,7 +26,6 @@ material = SubResource("StandardMaterial3D_pgdvd")
 size = Vector3(0.1, 0.1, 0.1)
 
 [node name="Blood" type="GPUParticles3D"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
 amount = 40
 lifetime = 2.0
 explosiveness = 1.0
