@@ -3,7 +3,7 @@ class_name HoldableModel
 
 @export var USES_IK := false
 @export var SLOT := "BOTH_HANDS" # or LEFT_HAND or RIGHT_HAND
-@export var INTERACTABLE := true
+@export var KEEP_IK_ON_ACTIONS := false
 @export_enum("TAP", "HOLD") var PRIMARY_MODE: String = "TAP"
 @export_enum("TAP", "HOLD") var SECONDARY_MODE: String = "TAP"
 
@@ -32,23 +32,20 @@ func primary(input: InputData):
 func secondary(input: InputData):
 	# defend something maybe?
 	pass
-# INTERFACE
-func _update(input: InputData):
-	if(_current_mode == "RIGGED"):
-		return
-
+		
 func update(input: InputData) -> void:
-	if not USES_IK or not top_level:
-		_current_mode = "RIGGED"
-		self.global_transform = get_parent().global_transform * right_grip_offset
-	else:
-		_current_mode = "DYNAMIC"
-	_update(input)
+	_update_current_mode()
+	if holder.current_state.CAN_INTERACT_WITH_HAND_ITEMS:
+		_process_input(input)
+	match _current_mode:
+		"RIGGED": self.global_transform = get_parent().global_transform * right_grip_offset
+		"DYNAMIC": _update_dynamic_position()
+	_logic_update()
 
 func _lerp_toward(target_transform: Transform3D, weight: float):
 	self.global_transform = self.global_transform.interpolate_with(target_transform, weight)
 
-func process_input(input_data: InputData):
+func _process_input(input_data: InputData):
 	if input_data.combat_actions.has("PRIMARY"):
 		if !(PRIMARY_MODE == "TAP" and _holding_primary):
 			primary(input_data)
@@ -66,6 +63,17 @@ func set_holder(new_holder: ActorModel):
 	self.holder = new_holder
 	_set_holder(new_holder)
 
+func _update_current_mode():
+	if USES_IK and (holder.current_state.CAN_INTERACT_WITH_HAND_ITEMS or KEEP_IK_ON_ACTIONS):
+		_current_mode = "DYNAMIC"
+	else:
+		_current_mode = "RIGGED"
+
+func _update_dynamic_position():
+	pass
+
+func _logic_update():
+	pass
 #func _process(_delta):
 #	if Engine.is_editor_hint():
 #		self.global_transform = get_parent().global_transform * right_grip_offset

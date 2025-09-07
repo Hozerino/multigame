@@ -39,18 +39,18 @@ func secondary(input: InputData):
 	is_ads = !is_ads
 
 
-func _update(input: InputData) -> void:
-	if(!INTERACTABLE):
+func _logic_update() -> void:
+	if(!holder.current_state.CAN_INTERACT_WITH_HAND_ITEMS):
 		is_ads = false
-	# --- keep your existing base transform logic untouched ---
+
+func _update_dynamic_position():
 	var target_transform: Transform3D
 	if is_ads:
 		target_transform = holder.area_awareness.ads_position.global_transform * ads_center_offset
 	else:
 		target_transform = holder.area_awareness.right_hip_position.global_transform
-#		target_transform.rotated(Vector3.RIGHT, input.camera_rotation.y)
 
-	# --- recoil recovery (time-based, independent of engine processing flags) ---
+	# TODO que PORRA eh essa q os gepeto escreveram???
 	var now := Time.get_ticks_msec() / 1000.0
 	var dt := 0.016
 	if _last_update_time > 0.0:
@@ -59,19 +59,13 @@ func _update(input: InputData) -> void:
 
 	_recoil_offset = _recoil_offset.lerp(Vector2.ZERO, clamp(recoil_recover_speed * dt, 0.0, 1.0))
 
-	# --- apply recoil as LOCAL rotations ---
 	if _recoil_offset != Vector2.ZERO:
-#		var right_axis: Vector3 = target_transform.basis.x.normalized() # pitch
-#		var up_axis: Vector3 = target_transform.basis.y.normalized()    # yaw
 		var right_axis: Vector3 = Vector3.RIGHT
 		var up_axis: Vector3 = Vector3.UP
 
-		# Flip vertical sign so recoil kicks weapon upward instead of downward
 		target_transform = target_transform.rotated_local(right_axis, -_recoil_offset.y)
 		target_transform = target_transform.rotated_local(up_axis, _recoil_offset.x)
 
-
-	# --- smooth blend toward the final transform ---
 	_lerp_toward(target_transform, 0.5)
 
 
@@ -101,7 +95,7 @@ func shoot():
 			damage.damage_type = "BULLET"
 			(collider as Hitbox).hit(damage)
 			ignored_hitboxes.append(collider as Hitbox)
-			
+
 #func _process(delta: float) -> void:
 #	super._process(delta)
 #	if Engine.is_editor_hint() and get_parent() is Node3D and top_level:

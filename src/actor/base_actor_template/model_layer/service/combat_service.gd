@@ -55,11 +55,9 @@ func can_equip(weapon: HoldableModel) -> bool:
 func update_character_ik():
 	var current_item: HoldableModel = right_hand_socket.get_item()
 	if current_item:
-		if current_item.USES_IK and (model.current_state.CAN_INTERACT_WITH_HAND_ITEMS or current_item.SLOT == "BOTH_HANDS"):
-			current_item.top_level = true
+		if current_item._current_mode == "DYNAMIC":
 			model.skeleton.enable_hands_ik(current_item.right_hand_grip, current_item.left_hand_grip)
 			return
-		current_item.top_level = false
 	model.skeleton.disable_hands_ik()
 
 
@@ -69,12 +67,7 @@ func parse_input(input_data: InputData):
 		input_data.desired_states.append("CHANGE_ITEM")
 
 	var right_item: HoldableModel = right_hand_socket.get_item()
-	if model.current_state.CAN_INTERACT_WITH_HAND_ITEMS and right_item:
-		right_item.INTERACTABLE = true
-		right_item.process_input(input_data)
-		return
 
 	# tipo um 'finally'
 	if right_item:
-		right_item.INTERACTABLE = false
 		right_item.update(input_data)

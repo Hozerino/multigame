@@ -13,6 +13,7 @@ h_recoil_strength = 0.06
 v_recoil_strength = 0.05
 recoil_recover_speed = 4.0
 USES_IK = true
+KEEP_IK_ON_ACTIONS = true
 PRIMARY_MODE = "HOLD"
 
 [node name="RightHandGrip" type="Marker3D" parent="."]
