@@ -1,12 +1,17 @@
 extends Node3D
 class_name HoldableModel
 
+
+@export_group("IK Settings")
 @export var USES_IK := false
-@export var SLOT := "BOTH_HANDS" # or LEFT_HAND or RIGHT_HAND
 @export var KEEP_IK_ON_ACTIONS := false
+
+@export_group("Actions")
 @export_enum("TAP", "HOLD") var PRIMARY_MODE: String = "TAP"
 @export_enum("TAP", "HOLD") var SECONDARY_MODE: String = "TAP"
 
+@export_group("")
+@export var SLOT := "BOTH_HANDS" # or LEFT_HAND or RIGHT_HAND
 @onready var right_hand_grip = $RightHandGrip
 @onready var left_hand_grip = $LeftHandGrip
 
@@ -69,8 +74,9 @@ func _update_current_mode():
 	else:
 		_current_mode = "RIGGED"
 
+# defaults to hip position
 func _update_dynamic_position():
-	pass
+	global_transform = holder.area_awareness.right_hip_position.global_transform
 
 func _logic_update():
 	pass
