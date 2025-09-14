@@ -64,6 +64,8 @@ func tick(input : InputData, delta : float):
 		switch_to(next_state_name, input)
 	current_state.update(input, delta)
 	stats.tick(delta)
+	
+	combat_service.update_positions(delta)
 
 func switch_to(next_state_name : String, input : InputData = null):
 	if current_state:

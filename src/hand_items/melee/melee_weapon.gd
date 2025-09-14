@@ -23,7 +23,7 @@ func secondary(input: InputData):
 	if secondary_attack_state != "":
 		input.desired_states.append(secondary_attack_state)
 
-func _logic_update():
+func _logic_update(input_data: InputData):
 	if holder.current_state.name in [primary_attack_state, secondary_attack_state]:
 		var attack: bool = false
 		if hurtbox_activation.sample(holder.current_state.execution_progress_percent()) > 0.99:

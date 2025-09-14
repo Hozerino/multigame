@@ -13,8 +13,14 @@ class_name CombatService
 	}
 
 func tick(input_data: InputData, delta: float) -> void:
-	update_character_ik()
 	parse_input(input_data, delta)
+
+func update_positions(delta: float):
+	var right_item: HoldableModel = right_hand_socket.get_item()
+	if right_item:
+		right_item.update_position(delta)
+	update_character_ik()
+
 
 func equip(weapon: HoldableModel, override: bool = false) -> bool:
 	if not can_equip(weapon) and not override:
@@ -67,7 +73,5 @@ func parse_input(input_data: InputData, delta: float):
 		input_data.desired_states.append("CHANGE_ITEM")
 
 	var right_item: HoldableModel = right_hand_socket.get_item()
-
-	# tipo um 'finally'
 	if right_item:
-		right_item.update(input_data, delta)
+		right_item.logic_update(input_data)

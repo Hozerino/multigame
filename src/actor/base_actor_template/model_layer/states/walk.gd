@@ -6,7 +6,7 @@ class_name Walk
 @export var SIDEWAYS_INFLUENCE = 0.7
 @export var BACKWARDS_INFLUENCE = 0.7
 
-var anims = {
+@export var anims = {
 	"LEFT": "walk_left",
 	"RIGHT": "walk_right",
 	"FORWARD": "walk",
@@ -67,8 +67,8 @@ func _update(input : InputData, delta : float):
 		return
 
 	var desired := model.stats.BASE_WALKING_SPEED * delta
-	model.controller.velocity.x = move_dir.x * desired
-	model.controller.velocity.z = move_dir.z * desired
+	model.controller.velocity.x = lerp(model.controller.velocity.x, move_dir.x * desired, 0.1)
+	model.controller.velocity.z = lerp(model.controller.velocity.z, move_dir.z * desired, 0.1)
 
 	# animation selection (no ternary)
 	var anim = ANIMATION_NAME

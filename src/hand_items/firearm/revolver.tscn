@@ -16,15 +16,13 @@ USES_IK = true
 SLOT = "RIGHT_HAND"
 
 [node name="RightHandGrip" type="Node3D" parent="."]
-transform = Transform3D(-0.296142, 4.17507e-08, 0.955144, 0.935893, 0.199761, 0.290173, -0.190801, 0.979845, -0.0591578, -0.159656, -0.00994344, -0.16207)
-visible = false
+transform = Transform3D(-0.296142, 4.17507e-08, 0.955144, 0.935893, 0.199761, 0.290173, -0.190801, 0.979845, -0.0591578, -0.0216253, -0.00994344, -0.16207)
 
 [node name="FakeHand" parent="RightHandGrip" instance=ExtResource("2_u13ge")]
 side = "RIGHT"
 
 [node name="LeftHandGrip" type="Node3D" parent="."]
-transform = Transform3D(-0.0903763, -0.994842, -0.0460604, 0.332873, 0.0134144, -0.942877, 0.93863, -0.100547, 0.329945, 0.402195, 0.0434701, -0.081869)
-visible = false
+transform = Transform3D(-0.0903763, -0.994842, -0.0460604, 0.332873, 0.0134144, -0.942877, 0.93863, -0.100547, 0.329945, 0.107967, 0.0434701, -0.081869)
 
 [node name="FakeHand" parent="LeftHandGrip" instance=ExtResource("2_u13ge")]
 side = "LEFT"

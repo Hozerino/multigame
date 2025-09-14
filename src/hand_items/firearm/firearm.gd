@@ -27,7 +27,6 @@ var trigger_being_pressed = false
 @onready var ads_center_offset: Transform3D = $ADSCenter.global_transform.inverse()
 
 func _ready() -> void:
-	top_level = true
 	ads_center_offset = $ADSCenter.transform.inverse()
 
 func primary(input: InputData):
@@ -40,7 +39,7 @@ func secondary(input: InputData):
 	is_ads = !is_ads
 
 
-func _logic_update() -> void:
+func _logic_update(input_data: InputData) -> void:
 	if(!holder.current_state.CAN_INTERACT_WITH_HAND_ITEMS):
 		is_ads = false
 	# Cast a Raycast3D from the holder.area_awareness.ads_position tocolliding with something, set is_lifted to true!
@@ -54,23 +53,16 @@ func _logic_update() -> void:
 
 # TODO mt importante, adicionar DELTA!!!
 func _update_dynamic_position(delta: float):
-#	handle_recoil()
-#	handle_lifted()
 	handle_general_position(delta)
+	handle_recoil()
+	handle_lifted()
 
 func handle_general_position(delta: float):
 	var target_transform: Transform3D
 	if is_ads and not is_lifted:
-		var ads_world := holder.area_awareness.ads_position.global_transform
-		target_transform = ads_world * ads_center_offset
+		_lerp_toward(holder.area_awareness.ads_position.global_transform * ads_center_offset, 0.8)
 	else:
-		target_transform = holder.area_awareness.right_hip_position.global_transform
-
-	# Add interpolation for smoother movement
-	var interpolation_speed = 20.0  # Adjust this value to control responsiveness
-	global_transform = target_transform
-
-
+		_lerp_toward(holder.area_awareness.right_hip_position.global_transform, 0.7)
 
 func shoot():
 	# Recoil impulse - FIXED: Now properly generates both left and right recoil
@@ -113,21 +105,21 @@ func _build_obstacle_raycast_with_offset(offset: float) -> PhysicsRayQueryParame
 	return PhysicsRayQueryParameters3D.create(origin, extended_target)
 
 
-	#func handle_recoil():
-	#	var recoil_transform := global_transform
-	#	_recoil_offset = _recoil_offset.lerp(Vector2.ZERO, clamp(recoil_recover_speed, 0.0, 1.0))
-	#
-	#	if _recoil_offset != Vector2.ZERO:
-	#		var right_axis: Vector3 = Vector3.RIGHT
-	#		var up_axis: Vector3 = Vector3.UP
-	#
-	#		recoil_transform = global_transform.rotated_local(right_axis, -_recoil_offset.y)
-	#		recoil_transform = global_transform.rotated_local(up_axis, _recoil_offset.x)
-	#		_lerp_toward(recoil_transform, 0.8)
-	#
-	#func handle_lifted():
-	#	var lifted_transform := global_transform
-	#	if is_lifted:
-	#	#		_lerp_toward(global_transform.rotated_local(Vector3.RIGHT, deg_to_rad(-75)), 0.5)
-	#		lifted_transform = global_transform.rotated_local(Vector3.RIGHT, deg_to_rad(-75))
-	#	_lerp_toward(lifted_transform, 0.7)
+func handle_recoil():
+	var recoil_transform := global_transform
+	_recoil_offset = _recoil_offset.lerp(Vector2.ZERO, clamp(recoil_recover_speed, 0.0, 1.0))
+
+	if _recoil_offset != Vector2.ZERO:
+		var right_axis: Vector3 = Vector3.RIGHT
+		var up_axis: Vector3 = Vector3.UP
+
+		recoil_transform = global_transform.rotated_local(right_axis, -_recoil_offset.y)
+		recoil_transform = global_transform.rotated_local(up_axis, _recoil_offset.x)
+		_lerp_toward(recoil_transform, 0.8)
+
+func handle_lifted():
+	var lifted_transform := global_transform
+	if is_lifted:
+	#		_lerp_toward(global_transform.rotated_local(Vector3.RIGHT, deg_to_rad(-75)), 0.5)
+		lifted_transform = global_transform.rotated_local(Vector3.RIGHT, deg_to_rad(-75))
+	_lerp_toward(lifted_transform, 0.7)

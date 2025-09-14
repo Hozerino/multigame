@@ -37,15 +37,13 @@ func primary(input: InputData):
 func secondary(input: InputData):
 	# defend something maybe?
 	pass
-		
-func update(input: InputData, delta: float) -> void:
+
+
+func logic_update(input: InputData) -> void:
 	_update_current_mode()
 	if holder.current_state.CAN_INTERACT_WITH_HAND_ITEMS:
 		_process_input(input)
-	match _current_mode:
-		"RIGGED": self.global_transform = get_parent().global_transform * right_grip_offset
-		"DYNAMIC": _update_dynamic_position(delta)
-	_logic_update()
+	_logic_update(input)
 
 func _lerp_toward(target_transform: Transform3D, weight: float):
 	self.global_transform = self.global_transform.interpolate_with(target_transform, weight)
@@ -74,12 +72,16 @@ func _update_current_mode():
 	else:
 		_current_mode = "RIGGED"
 
-# defaults to hip position
+
+func update_position(delta: float):
+	match _current_mode:
+		"RIGGED": global_transform = get_parent().global_transform
+		"DYNAMIC": _update_dynamic_position(delta)
+
+
+# implementa isso pra settar como quiser... o logic_update setta o "estado" e esse update soh usa as infos q o logic settou
 func _update_dynamic_position(delta: float):
 	global_transform = holder.area_awareness.right_hip_position.global_transform
 
-func _logic_update():
+func _logic_update(input: InputData):
 	pass
-#func _process(_delta):
-#	if Engine.is_editor_hint():
-#		self.global_transform = get_parent().global_transform * right_grip_offset
