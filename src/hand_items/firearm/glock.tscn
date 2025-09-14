@@ -33,11 +33,13 @@ collide_with_bodies = false
 [node name="ADSCenter" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0861462, -0.315484)
 
-[node name="View" parent="." instance=ExtResource("3_glna0")]
-transform = Transform3D(-2.26797e-09, 0, -0.0518851, 0, 0.0518851, 0, 0.0518851, 0, -2.26797e-09, 0, 0, 0)
+[node name="View" type="Node3D" parent="."]
 script = ExtResource("4_jnahg")
 
 [node name="MuzzleLight" type="OmniLight3D" parent="View"]
-transform = Transform3D(-8.42465e-07, 0, 19.2734, 0, 19.2734, 0, -19.2734, 0, -8.42465e-07, 3.08763, 1.26402, -1.34965e-07)
+transform = Transform3D(1, 0, -1.13687e-13, 0, 1, 0, 1.13687e-13, 0, 1, 2.04281e-14, 0.0655838, 0.160202)
 visible = false
 light_color = Color(0.76588, 0.765657, 0, 1)
+
+[node name="Model" parent="View" instance=ExtResource("3_glna0")]
+transform = Transform3D(-2.26797e-09, 0, -0.0518851, 0, 0.0518851, 0, 0.0518851, 0, -2.26797e-09, 0, 0, 0)

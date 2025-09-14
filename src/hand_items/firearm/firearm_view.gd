@@ -8,6 +8,7 @@ class_name FirearmView
 @onready var muzzle_light = $MuzzleLight
 
 func _ready() -> void:
+	top_level = true
 	firearm_model.shot.connect(_on_firearm_shot)
 
 func _on_firearm_shot():
@@ -20,3 +21,6 @@ func _on_firearm_shot():
 	muzzle_light.visible = true
 	await get_tree().create_timer(MUZZLE_LIGHT_DURATION).timeout
 	muzzle_light.visible = false
+
+func _process(delta: float) -> void:
+	self.global_transform = self.global_transform.interpolate_with(firearm_model.global_transform, 0.9)

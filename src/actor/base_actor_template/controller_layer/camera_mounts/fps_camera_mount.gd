@@ -17,6 +17,7 @@ func _enter_tree() -> void:
 
 func _process(delta: float) -> void:
 	global_position = model.skeleton.head_bone.global_position
+#	global_position = self.global_position.lerp(model.skeleton.head_bone.global_position, 0.8)
 
 	var target_fov := default_fov  # Default FOV
 	var item: HoldableModel =  model.combat_service.right_hand_socket.get_item()
@@ -32,7 +33,7 @@ func _input(event: InputEvent) -> void:
 		yaw -= event.relative.x * 0.002
 		pitch -= event.relative.y * 0.002
 		pitch = clamp(pitch, -1.2, 1.2)
-		rotation = Vector3(pitch, yaw, 0)
+		self.rotation = Vector3(pitch, yaw, 0)
 
 	if event.is_action_released("mouse_mode_switch"):
 		switch_mouse()

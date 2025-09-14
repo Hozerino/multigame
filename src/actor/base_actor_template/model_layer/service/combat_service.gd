@@ -13,8 +13,8 @@ class_name CombatService
 	}
 
 func tick(input_data: InputData, delta: float) -> void:
-	parse_input(input_data)
 	update_character_ik()
+	parse_input(input_data, delta)
 
 func equip(weapon: HoldableModel, override: bool = false) -> bool:
 	if not can_equip(weapon) and not override:
@@ -62,7 +62,7 @@ func update_character_ik():
 
 
 
-func parse_input(input_data: InputData):
+func parse_input(input_data: InputData, delta: float):
 	if input_data.combat_actions.has("CHANGE_ITEM"):
 		input_data.desired_states.append("CHANGE_ITEM")
 
@@ -70,4 +70,4 @@ func parse_input(input_data: InputData):
 
 	# tipo um 'finally'
 	if right_item:
-		right_item.update(input_data)
+		right_item.update(input_data, delta)

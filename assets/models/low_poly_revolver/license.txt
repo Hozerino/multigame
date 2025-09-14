@@ -1,0 +1,11 @@
+Model Information:
+* title:	Low Poly revolver
+* source:	https://sketchfab.com/3d-models/low-poly-revolver-783f9c5149524352831e2742ca173c56
+* author:	exleute (https://sketchfab.com/exleute)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Low Poly revolver" (https://sketchfab.com/3d-models/low-poly-revolver-783f9c5149524352831e2742ca173c56) by exleute (https://sketchfab.com/exleute) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

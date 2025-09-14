@@ -20,10 +20,9 @@ var controller: ActorController
 
 ######## Core ########
 func default_transition_logic(input_data: InputData) -> String:
-	if(self.MINIMUM_DURATION > 0 and self.execution_time() > self.MINIMUM_DURATION):
-#		print("total duration reached for state %s, changing" % self.name)
-		return best_affordable_state(input_data)
-
+	if self.MINIMUM_DURATION > 0: # time matters
+		if self.execution_time() < self.MINIMUM_DURATION: # force staying
+			return ""
 	check_combos(input_data)
 
 	if has_forced_state:
@@ -44,10 +43,7 @@ func enter(input_data: InputData):
 
 	model.skeleton.stop_ragdoll()
 	controller.get_node("CollisionShape").disabled = false
-	if CAN_ROTATE_CHARACTER:
-		model.skeleton.head_ik.active = true
-	else:
-		model.skeleton.head_ik.active = false
+	model.skeleton.head_ik.active = true
 
 	self._enter(input_data)
 
@@ -123,12 +119,11 @@ func execution_progress_percent() -> float:
 func update(input: InputData, delta: float):
 	if CAN_ROTATE_CHARACTER:
 		var target_rotation := input.camera_rotation.y + PI
-		var current_quat := Quaternion.from_euler(controller.rotation)
-		var target_quat := Quaternion.from_euler(Vector3(0, target_rotation, 0))
-		var new_quat := current_quat.slerp(target_quat, 10.0 * delta)
-		controller.rotation = new_quat.get_euler()
-
-
+		var current_yaw := controller.rotation.y
+		var new_yaw := lerp_angle(current_yaw, target_rotation, 10.0 * delta)
+		controller.rotation.y = target_rotation
+#		controller.rotation.y = new_yaw
+		
 	self._update(input, delta)
 
 ######## Combat ########

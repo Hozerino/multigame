@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://cf374vflnl7dp"]
+
+[ext_resource type="Script" uid="uid://bq8vjvwxn31f3" path="res://src/hand_items/firearm/firearm.gd" id="1_sliei"]
+[ext_resource type="PackedScene" uid="uid://cg40wfvbsotcm" path="res://src/DEBUG/fake_hand.tscn" id="2_u13ge"]
+[ext_resource type="Script" uid="uid://vn74sgxyxnu8" path="res://src/hand_items/firearm/firearm_view.gd" id="3_rcc7v"]
+[ext_resource type="PackedScene" uid="uid://fnxmcqeyn3hq" path="res://assets/models/low_poly_revolver/scene.gltf" id="4_u13ge"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u13ge"]
+albedo_color = Color(0.217792, 0.0119871, 0.0460046, 1)
+
+[node name="Revolver" type="Node3D"]
+top_level = true
+script = ExtResource("1_sliei")
+v_recoil_strength = 1.0
+USES_IK = true
+SLOT = "RIGHT_HAND"
+
+[node name="RightHandGrip" type="Node3D" parent="."]
+transform = Transform3D(-0.296142, 4.17507e-08, 0.955144, 0.935893, 0.199761, 0.290173, -0.190801, 0.979845, -0.0591578, -0.159656, -0.00994344, -0.16207)
+visible = false
+
+[node name="FakeHand" parent="RightHandGrip" instance=ExtResource("2_u13ge")]
+side = "RIGHT"
+
+[node name="LeftHandGrip" type="Node3D" parent="."]
+transform = Transform3D(-0.0903763, -0.994842, -0.0460604, 0.332873, 0.0134144, -0.942877, 0.93863, -0.100547, 0.329945, 0.402195, 0.0434701, -0.081869)
+visible = false
+
+[node name="FakeHand" parent="LeftHandGrip" instance=ExtResource("2_u13ge")]
+side = "LEFT"
+
+[node name="MuzzleRaycast" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.0742821, 0.323196)
+enabled = false
+target_position = Vector3(0, -2000, 0)
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="ADSCenter" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.094929, -0.0189717)
+
+[node name="View" type="Node3D" parent="."]
+script = ExtResource("3_rcc7v")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="View"]
+transform = Transform3D(1, 0, -2.16715e-13, 0, 1, 0, 2.16715e-13, 0, 1, 3.01981e-14, 0.0759562, 0.345439)
+visible = false
+light_color = Color(0.76588, 0.765657, 0, 1)
+
+[node name="Model" type="Node3D" parent="View"]
+transform = Transform3D(-2.26797e-09, 0, -0.0518851, 0, 0.0518851, 0, 0.0518851, 0, -2.26797e-09, 0, 0, 0)
+
+[node name="Sketchfab_Scene" parent="View/Model" instance=ExtResource("4_u13ge")]
+transform = Transform3D(-2.42123e-08, 0, -0.553913, 0, 0.553913, 0, 0.553913, 0, -2.42123e-08, 1.66427, 1.51125, -7.27474e-08)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="."]
+top_level = true
+radius = 0.0358917
+material = SubResource("StandardMaterial3D_u13ge")

@@ -29,10 +29,11 @@ var states_priority_table: Dictionary[String, int] = {
 
 		# sprint
 		"SPRINT": 8,
-		"CHANGE_ITEM": 9,
-		"SLASH_1": 10,
-		"RIGHT_PUNCH": 10,
-		"LEFT_PUNCH": 10,
+		"SLIDE": 9,
+		"CHANGE_ITEM": 10,
+		"SLASH_1": 11,
+		"RIGHT_PUNCH": 11,
+		"LEFT_PUNCH": 11,
 		"MIDAIR": 20,
 		"DEAD": 1000
 	}
@@ -69,10 +70,10 @@ func switch_to(next_state_name : String, input : InputData = null):
 		print("%s -> %s" % [current_state.name, next_state_name] )
 		current_state.exit()
 	current_state = states_table[next_state_name]
-	current_state.enter(input)
-	on_state_changed.emit()
 	if not current_state.RAGDOLL_MODE:
 		animation_player.play(current_state.ANIMATION_NAME)
+	current_state.enter(input)
+	on_state_changed.emit()
 
 func inject_dependencies():
 	for state: ActorState in states_table.values():

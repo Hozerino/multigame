@@ -27,7 +27,7 @@ func _init_late() -> void:
 			offset = global_position - head_global.origin
 		_inited = true
 
-func _physics_process(_delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not _inited and controller.model and controller.model.skeleton:
 		_init_late()
 	if not _inited:

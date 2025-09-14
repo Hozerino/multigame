@@ -45,12 +45,12 @@ func _process_movement_states(response: InputData) -> void:
 		if forward_amount > 0.1:
 			response.desired_states.append("WALK")
 		elif forward_amount < -0.1:
-			response.desired_states.append("WALK_BACK")
+			response.desired_states.append("WALK")
 	else:
 		if right_amount > 0.1:
-			response.desired_states.append("WALK_RIGHT")
+			response.desired_states.append("WALK")
 		elif right_amount < -0.1:
-			response.desired_states.append("WALK_LEFT")
+			response.desired_states.append("WALK")
 
 	# Add sprint if applicable (only when moving forward)
 	if (Input.is_action_pressed("sprint") and

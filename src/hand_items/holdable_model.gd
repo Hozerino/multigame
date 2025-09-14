@@ -38,13 +38,13 @@ func secondary(input: InputData):
 	# defend something maybe?
 	pass
 		
-func update(input: InputData) -> void:
+func update(input: InputData, delta: float) -> void:
 	_update_current_mode()
 	if holder.current_state.CAN_INTERACT_WITH_HAND_ITEMS:
 		_process_input(input)
 	match _current_mode:
 		"RIGGED": self.global_transform = get_parent().global_transform * right_grip_offset
-		"DYNAMIC": _update_dynamic_position()
+		"DYNAMIC": _update_dynamic_position(delta)
 	_logic_update()
 
 func _lerp_toward(target_transform: Transform3D, weight: float):
@@ -75,7 +75,7 @@ func _update_current_mode():
 		_current_mode = "RIGGED"
 
 # defaults to hip position
-func _update_dynamic_position():
+func _update_dynamic_position(delta: float):
 	global_transform = holder.area_awareness.right_hip_position.global_transform
 
 func _logic_update():

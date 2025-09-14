@@ -20,4 +20,6 @@ func _update(input_data: InputData, delta: float):
 	apply_gravity_and_move(input_data, delta)
 
 func _state_transition_logic(input_data: InputData) -> String:
-	return ""
+	if execution_time() <= MINIMUM_DURATION:
+		return ""
+	return best_affordable_state(input_data)

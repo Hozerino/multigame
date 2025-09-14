@@ -1,9 +1,26 @@
 extends ActorState
 class_name Move
 
+@export var anim_speed_scale: float = 1.0
 @export var MOVE_SPEED_MODIFIER: float = 1
 @export var ROTATION_SPEED: float = 10
 @export var TURNING_MODIFIER: float = 2
+@export var SIDEWAYS_INFLUENCE := 0.7
+@export var BACKWARDS_INFLUENCE := 0.5
+
+var anims = {
+				"LEFT": "walk_left",
+				"RIGHT": "walk_right",
+				"FORWARD": "walk",
+				"BACKWARD": "walk_back"
+			}
+
+
+func _enter(input_data: InputData):
+	model.animation_player.speed_scale = anim_speed_scale
+
+func _exit():
+	model.animation_player.speed_scale = 1.0
 
 func _state_transition_logic(input: InputData) -> String:
 	if !controller.is_on_floor():
@@ -11,21 +28,54 @@ func _state_transition_logic(input: InputData) -> String:
 	return best_affordable_state(input)
 
 func _update(input : InputData, delta : float):
-	#process_input_vector(input, delta)
-	var move_input: Vector2 = input.input_direction.normalized()
-	var yaw = input.camera_rotation.y  # yaw is stored in X, pitch in Y
+	# clamp input magnitude
+	var raw_input := input.input_direction
+	var move_input := raw_input
+	if move_input.length() > 1.0:
+		move_input = move_input.normalized()
 
-	# Convert 2D input (WASD) into 3D direction
-	var forward = Vector3(sin(yaw), 0, cos(yaw))
-	var right = Vector3(forward.z, 0, -forward.x)  # perpendicular to forward
+	var yaw := input.camera_rotation.y
 
-	var move_dir = (forward * move_input.y + right * move_input.x).normalized()
+	# basis
+	var forward := Vector3(sin(yaw), 0.0, cos(yaw))
+	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
 
-	# Apply to velocity
-	model.controller.velocity.x = move_dir.x * get_desired_speed()
-	model.controller.velocity.z = move_dir.z * get_desired_speed()
+	# forward/back influence (no ternary)
+	var forward_factor := 1.0
+	if move_input.y <= 0.0:
+		forward_factor = BACKWARDS_INFLUENCE
+
+	var forward_part := forward * (move_input.y * forward_factor)
+	var sideways_part := right * (move_input.x * SIDEWAYS_INFLUENCE)
+
+	var move_dir := forward_part + sideways_part
+
+	if move_dir.length() < 0.0001:
+		model.controller.velocity.x = 0.0
+		model.controller.velocity.z = 0.0
+		apply_gravity_and_move(input, delta)
+		return
+
+	var desired := model.stats.BASE_WALKING_SPEED * MOVE_SPEED_MODIFIER
+	model.controller.velocity.x = move_dir.x * desired
+	model.controller.velocity.z = move_dir.z * desired
+
+	# animation selection (no ternary)
+	if move_input.length() > 0.1:
+		if abs(move_input.x) > abs(move_input.y):
+			if move_input.x > 0.0:
+				model.animation_player.play(anims["RIGHT"])
+			else:
+				model.animation_player.play(anims["LEFT"])
+		else:
+			if move_input.y > 0.0:
+				model.animation_player.play(anims["FORWARD"])
+			else:
+				model.animation_player.play(anims["BACKWARD"])
 
 	apply_gravity_and_move(input, delta)
 
-func get_desired_speed():
-	return model.stats.BASE_WALKING_SPEED * MOVE_SPEED_MODIFIER
+
+
+func get_desired_speed(delta: float):
+	return model.stats.BASE_WALKING_SPEED * MOVE_SPEED_MODIFIER * delta
