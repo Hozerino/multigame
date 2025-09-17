@@ -123,7 +123,7 @@ func update(input: InputData, delta: float):
 		var new_yaw := lerp_angle(current_yaw, target_rotation, 10.0 * delta)
 		controller.rotation.y = target_rotation
 #		controller.rotation.y = new_yaw
-		
+
 	self._update(input, delta)
 
 ######## Combat ########

@@ -50,7 +50,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and mouse_is_captured:
 		yaw -= event.relative.x * 0.002
 		pitch -= event.relative.y * 0.002
-		pitch = clamp(pitch, -1.2, 1.2)
+		pitch = clamp(pitch, -1.05, 1.2)
 
 	if event.is_action_released("mouse_mode_switch"):
 		switch_mouse()

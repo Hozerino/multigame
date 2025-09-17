@@ -54,7 +54,7 @@ func _logic_update(input_data: InputData) -> void:
 # TODO mt importante, adicionar DELTA!!!
 func _update_dynamic_position(delta: float):
 	handle_general_position(delta)
-	handle_recoil()
+	handle_recoil(delta)
 	handle_lifted()
 
 func handle_general_position(delta: float):
@@ -105,17 +105,22 @@ func _build_obstacle_raycast_with_offset(offset: float) -> PhysicsRayQueryParame
 	return PhysicsRayQueryParameters3D.create(origin, extended_target)
 
 
-func handle_recoil():
-	var recoil_transform := global_transform
-	_recoil_offset = _recoil_offset.lerp(Vector2.ZERO, clamp(recoil_recover_speed, 0.0, 1.0))
+func handle_recoil(delta: float):
+	# Smoothly recover recoil offset
+	_recoil_offset = _recoil_offset.lerp(Vector2.ZERO, clamp(recoil_recover_speed * delta, 0.0, 1.0))
 
 	if _recoil_offset != Vector2.ZERO:
+		var recoil_transform := global_transform
 		var right_axis: Vector3 = Vector3.RIGHT
 		var up_axis: Vector3 = Vector3.UP
 
-		recoil_transform = global_transform.rotated_local(right_axis, -_recoil_offset.y)
-		recoil_transform = global_transform.rotated_local(up_axis, _recoil_offset.x)
+		# Apply pitch (vertical kick)
+		recoil_transform = recoil_transform.rotated_local(right_axis, -_recoil_offset.y)
+		# Apply yaw (horizontal sway) *on top* of pitch
+		recoil_transform = recoil_transform.rotated_local(up_axis, _recoil_offset.x)
+
 		_lerp_toward(recoil_transform, 0.8)
+
 
 func handle_lifted():
 	var lifted_transform := global_transform

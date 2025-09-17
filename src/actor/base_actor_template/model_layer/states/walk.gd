@@ -29,14 +29,12 @@ func _enter(input_data: InputData):
 			else:
 				model.animation_player.play(anims["BACKWARD"])
 
-func _exit():
-	model.animation_player.speed_scale = 1.0
-
 func _state_transition_logic(input: InputData) -> String:
 	if !controller.is_on_floor():
 		return "MIDAIR"
 	return best_affordable_state(input)
 
+# TODO refactor this vibe coded SHIT
 func _update(input : InputData, delta : float):
 	# clamp input magnitude
 	var raw_input := input.input_direction
@@ -60,13 +58,7 @@ func _update(input : InputData, delta : float):
 
 	var move_dir := forward_part + sideways_part
 
-	if move_dir.length() < 0.0001:
-		model.controller.velocity.x = 0.0
-		model.controller.velocity.z = 0.0
-		apply_gravity_and_move(input, delta)
-		return
-
-	var desired := model.stats.BASE_WALKING_SPEED * delta
+	var desired := model.stats.BASE_WALKING_SPEED * MOVE_SPEED_MODIFIER * delta
 	model.controller.velocity.x = lerp(model.controller.velocity.x, move_dir.x * desired, 0.1)
 	model.controller.velocity.z = lerp(model.controller.velocity.z, move_dir.z * desired, 0.1)
 
@@ -87,7 +79,4 @@ func _update(input : InputData, delta : float):
 			model.animation_player.play(anim)
 
 	apply_gravity_and_move(input, delta)
-
-
-func get_desired_speed(delta: float):
-	return model.stats.BASE_WALKING_SPEED * MOVE_SPEED_MODIFIER * delta
+	

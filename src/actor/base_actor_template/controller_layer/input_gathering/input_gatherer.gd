@@ -53,9 +53,8 @@ func _process_movement_states(response: InputData) -> void:
 			response.desired_states.append("WALK")
 
 	# Add sprint if applicable (only when moving forward)
-	if (Input.is_action_pressed("sprint") and
-	forward_amount > 0.1 and
-	abs(forward_amount) > abs(right_amount)):
+	if Input.is_action_pressed("sprint"):
+	#forward_amount > 0.1 and abs(forward_amount) > abs(right_amount)):
 		response.desired_states.append("SPRINT")
 
 func _process_combat_actions(response: InputData) -> void:

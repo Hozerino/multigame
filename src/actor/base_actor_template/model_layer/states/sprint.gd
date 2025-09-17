@@ -1,27 +1,44 @@
-extends Move
+extends ActorState
 class_name Sprint
+
+@export var MOVE_SPEED_MODIFIER: float = 1.5
+@export var SIDEWAYS_INFLUENCE = 0.2
+@export var BACKWARDS_INFLUENCE = 0
 
 func _state_transition_logic(input: InputData) -> String:
 	if !controller.is_on_floor():
 		return "MIDAIR"
+	if input.input_direction.y < 0:
+		return "IDLE"
 	return best_affordable_state(input)
 
 func _update(input : InputData, delta : float):
-	var move_input: Vector2 = input.input_direction.normalized() # x and y
+	# clamp input magnitude
+	var raw_input := input.input_direction
+	var move_input := raw_input
+	if move_input.length() > 1.0:
+		move_input = move_input.normalized()
+
 	var yaw := input.camera_rotation.y
 
-	# Basis vectors from yaw (flattened, only horizontal plane)
-	var forward := Vector3(sin(yaw), 0, cos(yaw))
-	var right := Vector3(cos(yaw), 0, -sin(yaw))
+	# basis
+	var forward := Vector3(sin(yaw), 0.0, cos(yaw))
+	var right := Vector3(cos(yaw), 0.0, -sin(yaw))
 
-	# Convert input into world space
-	var move_dir := (forward * move_input.y) + (right * move_input.x)
-	move_dir = move_dir.normalized()
+	var forward_part := forward * (move_input.y)
+	var sideways_part :Vector3 = right * (move_input.x * SIDEWAYS_INFLUENCE)
 
-	# Apply to velocity
-	model.controller.velocity.x = move_dir.x * get_desired_speed(delta)
-	model.controller.velocity.z = move_dir.z * get_desired_speed(delta)
+	var move_dir := forward_part + sideways_part
+
+	if move_dir.length() < 0.0001:
+		model.controller.velocity.x = 0.0
+		model.controller.velocity.z = 0.0
+		apply_gravity_and_move(input, delta)
+		return
+
+	var desired := model.stats.BASE_WALKING_SPEED * delta
+	model.controller.velocity.x = lerp(model.controller.velocity.x, move_dir.x * desired, 0.1)
+	model.controller.velocity.z = lerp(model.controller.velocity.z, move_dir.z * desired, 0.1)
 
 	apply_gravity_and_move(input, delta)
-	
 	
